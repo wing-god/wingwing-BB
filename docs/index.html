@@ -377,7 +377,7 @@
     @media (min-width: 900px) {
       .container { max-width: 1100px; }
       #cards-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-      #cards-container .card { margin-bottom: 0; }
+      #cards-container .card, #cards-container .cwrap { margin-bottom: 0; }
     }
     body { padding: 8px; }
     .card { padding: 10px 11px; margin-bottom: 8px; border-radius: 12px; }
@@ -403,6 +403,22 @@
     .filtered-note { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
     header.top-bar { padding: 10px 12px; margin-bottom: 8px; }
     .summary-chip { font-size: 0.72rem; padding: 3px 9px; }
+    .cwrap { background: var(--card); border: 1px solid var(--border); border-left-width: 5px; border-radius: 12px; margin-bottom: 6px; }
+    .cwrap.level-high, .cwrap.level-error { border-left-color: var(--red); }
+    .cwrap.level-medium, .cwrap.level-near { border-left-color: var(--amber); }
+    .cwrap.level-low { border-left-color: var(--green); }
+    .csum { list-style: none; cursor: pointer; padding: 7px 10px; display: block; }
+    .csum::-webkit-details-marker { display: none; }
+    .crow1 { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .crow2 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin-top: 4px; }
+    .crow2 span { font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .crow2 i { display: block; font-style: normal; font-size: 0.6rem; font-weight: 400; color: var(--muted); }
+    .crow3 { font-size: 0.7rem; color: #fde68a; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .crow3.hi { color: #fecaca; }
+    .cbody { padding: 0 6px 6px; }
+    .cbody > .card { margin-bottom: 0; border: none; background: transparent; padding: 4px; }
+    .cbody .card-header { display: none; }
+    .cwrap[open] > .csum { border-bottom: 1px solid var(--border); }
   </style>
 </head>
 <body>
@@ -689,6 +705,17 @@
       return 3;
     }
 
+    function getViewMode() {
+      let v = null;
+      try { v = localStorage.getItem("viewMode"); } catch (e) { v = null; }
+      if (v === "compact" || v === "full") return v;
+      return window.innerWidth < 700 ? "compact" : "full";
+    }
+
+    function setViewMode(v) {
+      try { localStorage.setItem("viewMode", v); } catch (e) { /* ignore */ }
+    }
+
     function renderSummary(data) {
       const stocks = data.stocks || [];
       const counts = {
@@ -705,10 +732,16 @@
         ${chip("all", `全部 (${counts.all})`)}
         ${chip("risky", `有風險訊號 (${counts.risky})`)}
         ${chip("near", `接近門檻 (${counts.near})`)}
+        <button class="summary-chip" data-view="toggle">${getViewMode() === "compact" ? "切換：詳細卡片" : "切換：簡潔列表"}</button>
         <span class="summary-chip">高風險 ${counts.high}</span>
         <span class="summary-chip">注意 ${counts.medium}</span>
         <span class="summary-chip">資料缺失 ${counts.missing}</span>
       `;
+      const vb = bar.querySelector("button[data-view]");
+      if (vb) vb.addEventListener("click", () => {
+        setViewMode(getViewMode() === "compact" ? "full" : "compact");
+        renderAll(loadedData);
+      });
       bar.querySelectorAll("button[data-filter]").forEach((btn) => {
         btn.addEventListener("click", () => {
           currentFilter = btn.getAttribute("data-filter");
@@ -717,7 +750,7 @@
       });
     }
 
-    function renderCard(stock) {
+    function renderFullCard(stock) {
       const level = stock.risk_level || "low";
       const near = stock._near || [];
       const isNearOnly = level === "low" && near.length > 0;
@@ -852,6 +885,49 @@
           </details>
         </article>
       `;
+    }
+
+    function renderCompactCard(stock) {
+      const level = stock.risk_level || "low";
+      const near = stock._near || [];
+      const cardLevel = level === "low" && near.length > 0 ? "near" : level;
+      const q = stock.quote || {};
+      const k = stock.kline || {};
+      const nb = stock.northbound || {};
+      const daily = fmtPct(q.daily_change_pct);
+      const five = fmtPct(k.five_day_change_pct);
+      const vr = k.volume_ratio_20d !== null && k.volume_ratio_20d !== undefined ? `${Number(k.volume_ratio_20d).toFixed(2)}x` : "缺失";
+      const nbOk = nb.status === "ok" && nb.latest;
+      const nbText = nbOk ? fmtNum(nb.latest.hold_ratio, 2, "%") : "缺失";
+      const badges = [`<span class="badge badge-${escapeHtml(level)}">${escapeHtml(RISK_LABELS[level] || "正常")}</span>`];
+      if (near.length > 0) badges.push(`<span class="badge badge-near">接近門檻</span>`);
+      const firstSig = (stock.signals || [])[0] || near[0];
+      const sigLine = firstSig
+        ? `<div class="crow3 ${level === "high" || level === "error" ? "hi" : ""}">${escapeHtml(firstSig.label)}：${escapeHtml(firstSig.detail)}${(stock.signals || []).length + near.length > 1 ? "（另有更多）" : ""}</div>`
+        : "";
+      return `
+        <details class="cwrap level-${escapeHtml(cardLevel)}">
+          <summary class="csum">
+            <div class="crow1">
+              <div><span class="stock-title">${escapeHtml(stock.name || "未知名稱")}</span><span class="stock-code">${escapeHtml(String(stock.code || "").replace("HK.", ""))}</span></div>
+              <div class="badges">${badges.join("")}</div>
+            </div>
+            <div class="crow2">
+              <span><i>最新價</i>${fmtNum(q.last_price, 3)}</span>
+              <span class="${daily.cls}"><i>當日</i>${escapeHtml(daily.text)}</span>
+              <span class="${five.cls}"><i>近5日</i>${escapeHtml(five.text)}</span>
+              <span><i>量比</i>${escapeHtml(vr)}</span>
+              <span><i>北水持股</i>${escapeHtml(nbText)}</span>
+            </div>
+            ${sigLine}
+          </summary>
+          <div class="cbody">${renderFullCard(stock)}</div>
+        </details>
+      `;
+    }
+
+    function renderCard(stock) {
+      return getViewMode() === "compact" ? renderCompactCard(stock) : renderFullCard(stock);
     }
 
     function renderRules(rules) {
