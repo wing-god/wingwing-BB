@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>港股每日風險表</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-inner: #0f172a;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.45);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.45);
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --blue: #60a5fa;
+      --blue-bg: rgba(59, 130, 246, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header.top-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .updated-time {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .summary-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .summary-chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .summary-chip.active {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+    }
+
+    .banner {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .banner-danger {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .banner-warn {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left-width: 5px;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card.level-high,
+    .card.level-error {
+      border-left-color: var(--red);
+    }
+
+    .card.level-medium {
+      border-left-color: var(--amber);
+    }
+
+    .card.level-low {
+      border-left-color: var(--green);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stock-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .stock-code {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-left: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-high,
+    .badge-error {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .badge-medium {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-low {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .signals {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .signal-item {
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+    }
+
+    .signal-item.sig-high {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: #fecaca;
+    }
+
+    .signal-item.sig-medium {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: #fde68a;
+    }
+
+    .signal-item.sig-info {
+      background: var(--blue-bg);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: #bfdbfe;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .val-pos {
+      color: var(--green);
+    }
+
+    .val-neg {
+      color: var(--red);
+    }
+
+    .section {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .missing-box {
+      font-size: 0.82rem;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .event-item {
+      font-size: 0.83rem;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .news-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .news-item {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .news-item a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: block;
+    }
+
+    .news-item a:hover {
+      text-decoration: underline;
+    }
+
+    .news-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--blue);
+      margin-top: 6px;
+    }
+
+    table.nb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.nb-table th,
+    table.nb-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 5px 4px;
+      text-align: right;
+    }
+
+    table.nb-table th:first-child,
+    table.nb-table td:first-child {
+      text-align: left;
+    }
+
+    .rules-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .rules-card h2 {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin: 0 0 8px 0;
+    }
+
+    .rules-card ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+
+    .rules-card li {
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="title-row">
+        <h1>港股每日風險表</h1>
+        <span id="auth-pill" class="badge badge-low">載入中</span>
+      </div>
+      <div id="updated-time" class="updated-time">整體更新時間：載入中...</div>
+      <div id="summary-bar" class="summary-bar"></div>
+    </header>
+
+    <div id="global-alerts"></div>
+    <main id="cards-container"></main>
+    <section id="rules-container" class="rules-card"></section>
+  </div>
+
+  <script>
+    const RISK_LABELS = {
+      high: "高風險",
+      medium: "注意",
+      low: "正常",
+      error: "需要重新登入"
+    };
+
+    let currentFilter = "all";
+    let loadedData = null;
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return "";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtNum(val, digits = 2, suffix = "") {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) {
+        return "資料缺失";
+      }
+      return `${Number(val).toFixed(digits)}${suffix}`;
+    }
+
+    function fmtPct(val, digits = 2) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) {
+        return { text: "資料缺失", cls: "" };
+      }
+      const n = Number(val);
+      const sign = n > 0 ? "+" : "";
+      const cls = n > 0 ? "val-pos" : (n < 0 ? "val-neg" : "");
+      return { text: `${sign}${n.toFixed(digits)}%`, cls };
+    }
+
+    function fmtVolume(val) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) {
+        return "資料缺失";
+      }
+      const n = Number(val);
+      const abs = Math.abs(n);
+      if (abs >= 1e8) return `${(n / 1e8).toFixed(2)} 億`;
+      if (abs >= 1e4) return `${(n / 1e4).toFixed(1)} 萬`;
+      return n.toLocaleString("en-US");
+    }
+
+    function fmtAmount(val) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) {
+        return "資料缺失";
+      }
+      const n = Number(val);
+      const abs = Math.abs(n);
+      const sign = n > 0 ? "+" : "";
+      if (abs >= 1e8) return `${sign}${(n / 1e8).toFixed(2)} 億港元`;
+      if (abs >= 1e4) return `${sign}${(n / 1e4).toFixed(1)} 萬港元`;
+      return `${sign}${n.toFixed(0)} 港元`;
+    }
+
+    function renderGlobalAlerts(data) {
+      const container = document.getElementById("global-alerts");
+      const parts = [];
+      const authPill = document.getElementById("auth-pill");
+
+      if (data.auth_status === "expired") {
+        authPill.className = "badge badge-high";
+        authPill.textContent = "需要重新登入";
+        parts.push(
+          `<div class="banner banner-danger">Futu 授權已過期：需要重新登入，以下不填補舊數據或推測值。</div>`
+        );
+      } else {
+        authPill.className = "badge badge-low";
+        authPill.textContent = "唯讀行情連線正常";
+      }
+
+      const cal = data.calendar_status || {};
+      const divErrs = cal.dividend_errors || [];
+      const earnErrs = cal.earnings_errors || [];
+      if (divErrs.length > 0 || earnErrs.length > 0) {
+        const msgs = [];
+        if (divErrs.length > 0) msgs.push(`除淨日曆缺失（${divErrs.length} 日）`);
+        if (earnErrs.length > 0) msgs.push(`業績日曆缺失（${earnErrs.length} 區間）`);
+        parts.push(
+          `<div class="banner banner-warn">日曆資料缺失：${escapeHtml(msgs.join("；"))}</div>`
+        );
+      }
+
+      container.innerHTML = parts.join("");
+    }
+
+    function renderSummary(data) {
+      const stocks = data.stocks || [];
+      const counts = {
+        all: stocks.length,
+        risky: stocks.filter((s) => s.risk_level === "high" || s.risk_level === "medium" || s.risk_level === "error").length,
+        high: stocks.filter((s) => s.risk_level === "high" || s.risk_level === "error").length,
+        medium: stocks.filter((s) => s.risk_level === "medium").length
+      };
+
+      const bar = document.getElementById("summary-bar");
+      bar.innerHTML = `
+        <button class="summary-chip ${currentFilter === "all" ? "active" : ""}" data-filter="all">全部 (${counts.all})</button>
+        <button class="summary-chip ${currentFilter === "risky" ? "active" : ""}" data-filter="risky">有風險訊號 (${counts.risky})</button>
+        <span class="summary-chip">高風險 ${counts.high}</span>
+        <span class="summary-chip">注意 ${counts.medium}</span>
+      `;
+      bar.querySelectorAll("button[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter");
+          renderAll(loadedData);
+        });
+      });
+    }
+
+    function renderNorthbound(nb) {
+      if (!nb || nb.status !== "ok" || !nb.latest) {
+        return `<div class="missing-box">${escapeHtml((nb && nb.reason) || "資料缺失：無北水數據")}</div>`;
+      }
+      const latest = nb.latest;
+      const diff1d = nb.hold_ratio_1d_diff;
+      const diffWin = nb.hold_ratio_window_diff;
+      const diff1dText = diff1d === null || diff1d === undefined ? "資料缺失" : `${diff1d > 0 ? "+" : ""}${diff1d.toFixed(3)} 百分點`;
+      const diffWinText = diffWin === null || diffWin === undefined ? "資料缺失" : `${diffWin > 0 ? "+" : ""}${diffWin.toFixed(3)} 百分點`;
+      const diff1dCls = diff1d < 0 ? "val-neg" : (diff1d > 0 ? "val-pos" : "");
+      const diffWinCls = diffWin < 0 ? "val-neg" : (diffWin > 0 ? "val-pos" : "");
+
+      const rowsHtml = (nb.records || []).map((r) => `
+        <tr>
+          <td>${escapeHtml(r.time_hkt || r.date_hkt || "資料缺失")}</td>
+          <td>${r.hold_ratio !== null && r.hold_ratio !== undefined ? `${Number(r.hold_ratio).toFixed(2)}%` : "缺失"}</td>
+          <td>${fmtVolume(r.net_buy_vol)}</td>
+          <td>${fmtAmount(r.net_buy_amount)}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">最新北水持股比例</div>
+            <div class="metric-value">${fmtNum(latest.hold_ratio, 2, "%")}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">單日比例變動 / 10筆變動</div>
+            <div class="metric-value">
+              <span class="${diff1dCls}">${escapeHtml(diff1dText)}</span>
+              <span class="muted"> / </span>
+              <span class="${diffWinCls}">${escapeHtml(diffWinText)}</span>
+            </div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">最新北水淨買入量</div>
+            <div class="metric-value">${escapeHtml(fmtVolume(latest.net_buy_vol))} 股</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">最新北水淨買入額</div>
+            <div class="metric-value">${escapeHtml(fmtAmount(latest.net_buy_amount))}</div>
+          </div>
+        </div>
+        <div class="muted">北水更新時間（香港時間）：${escapeHtml(latest.time_hkt || "資料缺失")}</div>
+        <details>
+          <summary>展開近 ${nb.records.length} 筆北水明細</summary>
+          <table class="nb-table">
+            <thead>
+              <tr>
+                <th>時間 (HKT)</th>
+                <th>持股%</th>
+                <th>淨買入股數</th>
+                <th>淨買入額</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </details>
+      `;
+    }
+
+    function renderCard(stock) {
+      const level = stock.risk_level || "low";
+      const badgeText = RISK_LABELS[level] || "正常";
+      const q = stock.quote || {};
+      const k = stock.kline || {};
+
+      const signals = stock.signals || [];
+      const signalsHtml = signals.length
+        ? signals.map((s) => `
+            <div class="signal-item sig-${escapeHtml(s.level || "info")}">
+              <strong>${escapeHtml(s.label)}</strong>：${escapeHtml(s.detail)}
+            </div>
+          `).join("")
+        : `<div class="signal-item">暫無異常風險訊號</div>`;
+
+      const dailyChg = fmtPct(q.daily_change_pct);
+      const fiveDayChg = fmtPct(k.five_day_change_pct);
+      const volRatioText = k.volume_ratio_20d !== null && k.volume_ratio_20d !== undefined
+        ? `${Number(k.volume_ratio_20d).toFixed(2)}x`
+        : "資料缺失";
+
+      const quoteMissingHtml = q.status !== "ok"
+        ? `<div class="missing-box" style="margin-bottom:8px;">${escapeHtml(q.reason || "資料缺失")}</div>`
+        : "";
+      const klineMissingHtml = k.status !== "ok"
+        ? `<div class="missing-box" style="margin-bottom:8px;">${escapeHtml(k.reason || "資料缺失")}</div>`
+        : "";
+
+      const statusText = q.status === "ok"
+        ? `${q.suspension ? "停牌" : "正常交易"} (${escapeHtml(q.sec_status || "-")})`
+        : "資料缺失";
+
+      const divs = stock.dividends || [];
+      const earns = stock.earnings || [];
+      const calHtml = (divs.length === 0 && earns.length === 0)
+        ? `<div class="muted">未來 14 日無除淨、未來 30 日無業績紀錄</div>`
+        : [
+            ...divs.map((d) => `
+              <div class="event-item">
+                <strong>除淨日：${escapeHtml(d.ex_date || "資料缺失")}</strong>
+                ｜派息日：${escapeHtml(d.dividend_payable_date || "-")}
+                ｜${escapeHtml(d.statement || "-")}
+              </div>
+            `),
+            ...earns.map((e) => `
+              <div class="event-item">
+                <strong>業績日：${escapeHtml(e.earnings_date || "資料缺失")}</strong>
+                ｜財報期：${escapeHtml(e.period_text || "-")}
+                ｜時段：${escapeHtml(e.pub_type || "-")}
+                ｜${e.published ? "已公佈" : "未公佈"}
+              </div>
+            `)
+          ].join("");
+
+      const news = stock.news || {};
+      let newsHtml = "";
+      if (news.status !== "ok") {
+        newsHtml = `<div class="missing-box">${escapeHtml(news.reason || "資料缺失")}</div>`;
+      } else if (!news.items || news.items.length === 0) {
+        newsHtml = `<div class="muted">近期無相關新聞</div>`;
+      } else {
+        newsHtml = `<ul class="news-list">` + news.items.map((n) => `
+          <li class="news-item">
+            <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>
+            <div class="news-meta">${escapeHtml(n.source)} ｜ ${escapeHtml(n.publish_time_hkt || "資料缺失")}</div>
+          </li>
+        `).join("") + `</ul>`;
+      }
+
+      return `
+        <article class="card level-${escapeHtml(level)}">
+          <div class="card-header">
+            <div>
+              <span class="stock-title">${escapeHtml(stock.name || "未知名稱")}</span>
+              <span class="stock-code">${escapeHtml(stock.code)}</span>
+            </div>
+            <span class="badge badge-${escapeHtml(level)}">${escapeHtml(badgeText)}</span>
+          </div>
+
+          <div class="signals">${signalsHtml}</div>
+
+          ${quoteMissingHtml}
+          ${klineMissingHtml}
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">最新價 / 昨收</div>
+              <div class="metric-value">${fmtNum(q.last_price, 3)} / ${fmtNum(q.prev_close_price, 3)}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">當日升跌幅 / 近5日升跌幅</div>
+              <div class="metric-value">
+                <span class="${dailyChg.cls}">${escapeHtml(dailyChg.text)}</span>
+                <span class="muted"> / </span>
+                <span class="${fiveDayChg.cls}">${escapeHtml(fiveDayChg.text)}</span>
+              </div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">最高 / 最低 / 振幅</div>
+              <div class="metric-value">${fmtNum(q.high_price, 3)} / ${fmtNum(q.low_price, 3)} / ${fmtNum(q.amplitude, 2, "%")}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">成交量 / 20日均量比</div>
+              <div class="metric-value">${escapeHtml(fmtVolume(q.volume))} / ${escapeHtml(volRatioText)}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">換手率 / 交易狀態</div>
+              <div class="metric-value">${fmtNum(q.turnover_rate, 3, "%")} / ${escapeHtml(statusText)}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">報價時間 (HKT)</div>
+              <div class="metric-value" style="font-size:0.78rem;">${escapeHtml(q.data_time_hkt || "資料缺失")}</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">北水數據（港股通持股紀錄）</div>
+            ${renderNorthbound(stock.northbound)}
+          </div>
+
+          <div class="section">
+            <div class="section-title">近期除淨（14日）與業績（30日）</div>
+            ${calHtml}
+          </div>
+
+          <div class="section">
+            <div class="section-title">最新相關新聞</div>
+            ${newsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRules(rules) {
+      const r = rules || {};
+      const el = document.getElementById("rules-container");
+      el.innerHTML = `
+        <h2>風險判斷規則與可調整閾值說明</h2>
+        <div>所有風險訊號均以純數學公式與設定檔閾值計算，不使用任何 AI 判斷：</div>
+        <ul>
+          <li><strong>停牌／交易異常（高風險）</strong>：<code>suspension = true</code> 或 <code>sec_status != NORMAL</code>。</li>
+          <li><strong>單日大跌（高風險）</strong>：當日升跌幅 <code>(last_price / prev_close_price - 1) × 100</code> &le; <code>${escapeHtml(r.daily_drop_pct)}%</code>。</li>
+          <li><strong>近 5 日大跌（高風險）</strong>：近 5 個交易日收盤價跌幅 &le; <code>${escapeHtml(r.five_day_drop_pct)}%</code>。</li>
+          <li><strong>成交量異常放大（注意）</strong>：今日成交量相對前 20 日平均成交量 &ge; <code>${escapeHtml(r.volume_spike_ratio)}x</code>。</li>
+          <li><strong>臨近除淨（注意）</strong>：未來 <code>${escapeHtml(r.upcoming_dividend_days)}</code> 日內有除淨日（<code>ex_date</code>）。</li>
+          <li><strong>臨近業績（注意）</strong>：未來 <code>${escapeHtml(r.upcoming_earnings_days)}</code> 日內有業績公佈日（<code>earnings_date</code>）。</li>
+          <li><strong>北水持股明顯下降（注意）</strong>：北水持股比例單日變動 &le; <code>${escapeHtml(r.northbound_1d_drop_pp)}</code> 百分點，或近 10 筆區間變動 &le; <code>${escapeHtml(r.northbound_window_drop_pp)}</code> 百分點。</li>
+          <li><strong>資料缺失處理</strong>：任何指令失敗或欄位缺失皆直接標示「資料缺失」及原因，絕不以舊數據或推測值填補。</li>
+        </ul>
+      `;
+    }
+
+    function renderAll(data) {
+      document.getElementById("updated-time").textContent =
+        `整體更新時間：${data.updated_at_hkt || "資料缺失"}`;
+
+      renderGlobalAlerts(data);
+      renderSummary(data);
+
+      const stocks = data.stocks || [];
+      const filtered = currentFilter === "risky"
+        ? stocks.filter((s) => s.risk_level === "high" || s.risk_level === "medium" || s.risk_level === "error")
+        : stocks;
+
+      const container = document.getElementById("cards-container");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card"><div class="muted">目前篩選條件下無符合股票。</div></div>`;
+      } else {
+        container.innerHTML = filtered.map(renderCard).join("");
+      }
+
+      renderRules(data.rules);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        loadedData = await res.json();
+        renderAll(loadedData);
+      } catch (err) {
+        document.getElementById("global-alerts").innerHTML =
+          `<div class="banner banner-danger">無法載入 data.json（資料缺失：${escapeHtml(err.message)}）</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

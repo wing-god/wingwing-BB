@@ -1,0 +1,29 @@
+# Sensitive / local config (never commit holdings or thresholds if private)
+config/
+
+# Runtime logs
+logs/
+
+# Token, credentials, secrets, and Futu local state
+*token*
+*.token
+token.json
+.futu/
+*.key
+*.pem
+*.env
+.env
+.env.*
+secrets/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

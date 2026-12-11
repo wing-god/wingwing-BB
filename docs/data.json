@@ -1,0 +1,194 @@
+{
+  "updated_at_hkt": "2026-12-11 19:56:36 HKT",
+  "updated_date_hkt": "2026-12-11",
+  "auth_status": "ok",
+  "auth_message": null,
+  "calendar_status": {
+    "dividend_errors": [],
+    "earnings_errors": []
+  },
+  "rules": {
+    "daily_drop_pct": -3.0,
+    "five_day_drop_pct": -5.0,
+    "volume_spike_ratio": 2.0,
+    "upcoming_dividend_days": 7,
+    "upcoming_earnings_days": 7,
+    "northbound_1d_drop_pp": -0.3,
+    "northbound_window_drop_pp": -0.5
+  },
+  "stocks": [
+    {
+      "code": "HK.00006",
+      "name": "電能實業",
+      "risk_level": "low",
+      "signals": [],
+      "quote": {
+        "status": "ok",
+        "reason": null,
+        "name": "電能實業",
+        "last_price": 66.8,
+        "prev_close_price": 66.95,
+        "daily_change_pct": -0.22,
+        "high_price": 67.05,
+        "low_price": 66.2,
+        "amplitude": 1.27,
+        "volume": 2820014,
+        "turnover_rate": 0.132,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1796976479000,
+        "data_time_hkt": "2026-12-11 16:07:59 HKT"
+      },
+      "kline": {
+        "status": "ok",
+        "reason": null,
+        "name": "電能實業",
+        "bar_count": 25,
+        "latest_date": "20261211",
+        "five_day_change_pct": -0.89,
+        "today_kline_volume": 2820014,
+        "avg_20d_volume": 2789440.2,
+        "volume_ratio_20d": 1.01
+      },
+      "northbound": {
+        "status": "ok",
+        "reason": null,
+        "latest": {
+          "timestamp": 1796832000,
+          "date_hkt": "2026-12-10",
+          "time_hkt": "2026-12-10 00:00:00 HKT",
+          "hold_ratio": 8.59,
+          "net_buy_vol": -99500,
+          "net_buy_amount": -6665766.583
+        },
+        "hold_ratio_1d_diff": -0.01,
+        "hold_ratio_window_diff": -0.01,
+        "records": [
+          {
+            "timestamp": 1796832000,
+            "date_hkt": "2026-12-10",
+            "time_hkt": "2026-12-10 00:00:00 HKT",
+            "hold_ratio": 8.59,
+            "net_buy_vol": -99500,
+            "net_buy_amount": -6665766.583
+          },
+          {
+            "timestamp": 1796745600,
+            "date_hkt": "2026-12-09",
+            "time_hkt": "2026-12-09 00:00:00 HKT",
+            "hold_ratio": 8.6,
+            "net_buy_vol": 10000,
+            "net_buy_amount": 666667.336
+          },
+          {
+            "timestamp": 1796659200,
+            "date_hkt": "2026-12-08",
+            "time_hkt": "2026-12-08 00:00:00 HKT",
+            "hold_ratio": 8.6,
+            "net_buy_vol": 124500,
+            "net_buy_amount": 8302600.511
+          },
+          {
+            "timestamp": 1796572800,
+            "date_hkt": "2026-12-07",
+            "time_hkt": "2026-12-07 00:00:00 HKT",
+            "hold_ratio": 8.6,
+            "net_buy_vol": -35500,
+            "net_buy_amount": -2389196.749
+          },
+          {
+            "timestamp": 1796313600,
+            "date_hkt": "2026-12-04",
+            "time_hkt": "2026-12-04 00:00:00 HKT",
+            "hold_ratio": 8.6,
+            "net_buy_vol": -21000,
+            "net_buy_amount": -1412976.874
+          },
+          {
+            "timestamp": 1796227200,
+            "date_hkt": "2026-12-03",
+            "time_hkt": "2026-12-03 00:00:00 HKT",
+            "hold_ratio": 8.6,
+            "net_buy_vol": 262500,
+            "net_buy_amount": 17555385.48
+          },
+          {
+            "timestamp": 1796140800,
+            "date_hkt": "2026-12-02",
+            "time_hkt": "2026-12-02 00:00:00 HKT",
+            "hold_ratio": 8.58,
+            "net_buy_vol": 78500,
+            "net_buy_amount": 5199947.161
+          },
+          {
+            "timestamp": 1796054400,
+            "date_hkt": "2026-12-01",
+            "time_hkt": "2026-12-01 00:00:00 HKT",
+            "hold_ratio": 8.58,
+            "net_buy_vol": -250500,
+            "net_buy_amount": -16417218.408
+          },
+          {
+            "timestamp": 1795968000,
+            "date_hkt": "2026-11-30",
+            "time_hkt": "2026-11-30 00:00:00 HKT",
+            "hold_ratio": 8.6,
+            "net_buy_vol": -131000,
+            "net_buy_amount": -8449360.668
+          },
+          {
+            "timestamp": 1795708800,
+            "date_hkt": "2026-11-27",
+            "time_hkt": "2026-11-27 00:00:00 HKT",
+            "hold_ratio": 8.6,
+            "net_buy_vol": -113500,
+            "net_buy_amount": -7396416.186
+          }
+        ]
+      },
+      "dividends": [],
+      "earnings": [],
+      "news": {
+        "status": "ok",
+        "reason": null,
+        "items": [
+          {
+            "title": "《港股》恒指收市跌101点报22,800点 科指跌2.3% 内房及公用股向好",
+            "publish_time": 1796114322000,
+            "publish_time_hkt": "2026-12-01 16:38:42 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1006081810"
+          },
+          {
+            "title": "Power Assets Holdings Stock Climbs 2.3% in Hong Kong",
+            "publish_time": 1796113980000,
+            "publish_time_hkt": "2026-12-01 16:33:00 HKT",
+            "source": "道琼斯",
+            "url": "https://news.futunn.com/post/1006080713"
+          },
+          {
+            "title": "港股电力股逆市走高，广东月度电价持续走强，电价预期涨幅有望进一步上修",
+            "publish_time": 1796107512000,
+            "publish_time_hkt": "2026-12-01 14:45:12 HKT",
+            "source": "智通财经",
+            "url": "https://news.futunn.com/post/1006064529"
+          },
+          {
+            "title": "《港股》国常会月内两次提及资本市场改革 恒指升467点科指飙6.5% 内银逆市跌",
+            "publish_time": 1795769561000,
+            "publish_time_hkt": "2026-11-27 16:52:41 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1005832202"
+          },
+          {
+            "title": "【券商聚焦】中州国际指电能实业业务防守性高，予未评级",
+            "publish_time": 1795660881000,
+            "publish_time_hkt": "2026-11-26 10:41:21 HKT",
+            "source": "金吾财讯",
+            "url": "https://news.futunn.com/post/1005689669"
+          }
+        ]
+      }
+    }
+  ]
+}

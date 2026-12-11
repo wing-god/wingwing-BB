@@ -1,0 +1,9 @@
+{
+  "daily_drop_pct": -3.0,
+  "five_day_drop_pct": -5.0,
+  "volume_spike_ratio": 2.0,
+  "upcoming_dividend_days": 7,
+  "upcoming_earnings_days": 7,
+  "northbound_1d_drop_pp": -0.3,
+  "northbound_window_drop_pp": -0.5
+}
