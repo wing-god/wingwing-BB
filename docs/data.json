@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-11 21:12:38 HKT",
+  "updated_at_hkt": "2026-12-11 22:03:04 HKT",
   "updated_date_hkt": "2026-12-11",
   "auth_status": "ok",
   "auth_message": null,
@@ -14,7 +14,8 @@
     "upcoming_dividend_days": 7,
     "upcoming_earnings_days": 7,
     "northbound_1d_drop_pp": -0.3,
-    "northbound_window_drop_pp": -0.5
+    "northbound_window_drop_pp": -0.5,
+    "near_ratio": 0.8
   },
   "stocks": [
     {
@@ -151,6 +152,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "《港股》恒指收市跌101点报22,800点 科指跌2.3% 内房及公用股向好",
@@ -193,11 +195,11 @@
     {
       "code": "HK.06823",
       "name": "香港電訊-SS",
-      "risk_level": "low",
+      "risk_level": "missing",
       "signals": [
         {
           "code": "DATA_MISSING",
-          "level": "info",
+          "level": "missing",
           "label": "北水資料缺失",
           "detail": "資料缺失：無港股通北水紀錄（可能非港股通標的）"
         }
@@ -240,6 +242,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "2027年黄金怎么走？世界黄金协会给出三种情景",
@@ -282,11 +285,11 @@
     {
       "code": "HK.02638",
       "name": "港燈-SS",
-      "risk_level": "low",
+      "risk_level": "missing",
       "signals": [
         {
           "code": "DATA_MISSING",
-          "level": "info",
+          "level": "missing",
           "label": "北水資料缺失",
           "detail": "資料缺失：無港股通北水紀錄（可能非港股通標的）"
         }
@@ -329,6 +332,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "【券商聚焦】中州国际指地缘政治紧张继续影响恒指表现",
@@ -502,6 +506,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "WH Group Stock Slides 2.0% in Hong Kong",
@@ -544,11 +549,17 @@
     {
       "code": "HK.00315",
       "name": "數碼通電訊",
-      "risk_level": "low",
+      "risk_level": "near",
       "signals": [
         {
+          "code": "NEAR_VOLUME_SPIKE",
+          "level": "near",
+          "label": "接近門檻",
+          "detail": "成交量比 1.84x（門檻 2.0x）"
+        },
+        {
           "code": "DATA_MISSING",
-          "level": "info",
+          "level": "missing",
           "label": "北水資料缺失",
           "detail": "資料缺失：缺少欄位 net_buy_vol"
         }
@@ -682,6 +693,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "数码通电讯(00315.HK)：郭基泓及黄安宁获委任为非执行董事",
@@ -724,8 +736,15 @@
     {
       "code": "HK.00384",
       "name": "中國燃氣",
-      "risk_level": "low",
-      "signals": [],
+      "risk_level": "near",
+      "signals": [
+        {
+          "code": "NEAR_NORTHBOUND_DROP",
+          "level": "near",
+          "label": "接近門檻",
+          "detail": "北水近10筆變動 -0.400 百分點（門檻 -0.5）"
+        }
+      ],
       "quote": {
         "status": "ok",
         "reason": null,
@@ -855,6 +874,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "【券商聚焦】东吴证券：燃气行业维持增持，城燃顺价推进盈利修复",
@@ -897,11 +917,11 @@
     {
       "code": "HK.00823",
       "name": "領展房產基金",
-      "risk_level": "low",
+      "risk_level": "missing",
       "signals": [
         {
           "code": "DATA_MISSING",
-          "level": "info",
+          "level": "missing",
           "label": "北水資料缺失",
           "detail": "資料缺失：stock-connect-hold-ratio 缺少 data 欄位：HK.00823"
         }
@@ -944,6 +964,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "《大行》瑞银：港银上调最优惠利率12.5点子 对地产股解读负面",
@@ -986,11 +1007,11 @@
     {
       "code": "HK.00778",
       "name": "置富產業信託",
-      "risk_level": "low",
+      "risk_level": "missing",
       "signals": [
         {
           "code": "DATA_MISSING",
-          "level": "info",
+          "level": "missing",
           "label": "北水資料缺失",
           "detail": "資料缺失：stock-connect-hold-ratio 缺少 data 欄位：HK.00778"
         }
@@ -1033,6 +1054,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "《港楼》仲量联行料明年甲厦租金升最多一成 估优质商场租金跌最多5%",
@@ -1081,7 +1103,19 @@
           "code": "DAILY_DROP",
           "level": "high",
           "label": "單日大跌",
-          "detail": "當日 -3.52%（閾值 <= -3.0%）"
+          "detail": "當日 -3.52%（門檻 -3.0%）"
+        },
+        {
+          "code": "NEAR_FIVE_DAY_DROP",
+          "level": "near",
+          "label": "接近門檻",
+          "detail": "近5日 -4.49%（門檻 -5.0%）"
+        },
+        {
+          "code": "NEAR_VOLUME_SPIKE",
+          "level": "near",
+          "label": "接近門檻",
+          "detail": "成交量比 1.73x（門檻 2.0x）"
         }
       ],
       "quote": {
@@ -1213,6 +1247,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "汇丰控股（00005.HK）12月10日注销80万股回购股份",
@@ -1386,6 +1421,7 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
           {
             "title": "港股异动丨美联储议息前夕，香港本地银行股普跌，渣打跌超3%、汇丰跌2.5%",
@@ -1428,11 +1464,17 @@
     {
       "code": "HK.03415",
       "name": "GlobalX 標普500備兌",
-      "risk_level": "low",
+      "risk_level": "near",
       "signals": [
         {
+          "code": "NEAR_DAILY_DROP",
+          "level": "near",
+          "label": "接近門檻",
+          "detail": "當日 -2.54%（門檻 -3.0%）"
+        },
+        {
           "code": "DATA_MISSING",
-          "level": "info",
+          "level": "missing",
           "label": "北水資料缺失",
           "detail": "資料缺失：無港股通北水紀錄（可能非港股通標的）"
         }
@@ -1475,41 +1517,42 @@
       "news": {
         "status": "ok",
         "reason": null,
+        "filtered_out_count": 0,
         "items": [
+          {
+            "title": "苹果股价周五走势如何？",
+            "publish_time": 1796997472000,
+            "publish_time_hkt": "2026-12-11 21:57:52 HKT",
+            "source": "Benzinga",
+            "url": "https://news.futunn.com/post/1007173499"
+          },
+          {
+            "title": "投资者约瑟夫·卡尔森表示，随着人工智能云领域的竞争对手面临5150亿美元的支出削减，亚马逊有望成为最大赢家。",
+            "publish_time": 1796996671000,
+            "publish_time_hkt": "2026-12-11 21:44:31 HKT",
+            "source": "Benzinga",
+            "url": "https://news.futunn.com/post/1007172652"
+          },
+          {
+            "title": "大幅砍仓英伟达、逢低加码Anthropic！175亿美元科技基金看好模型公司接棒AI行情",
+            "publish_time": 1796995746000,
+            "publish_time_hkt": "2026-12-11 21:29:06 HKT",
+            "source": "华尔街见闻",
+            "url": "https://news.futunn.com/post/1007171009"
+          },
+          {
+            "title": "周五英伟达股票发生了什么？",
+            "publish_time": 1796995435000,
+            "publish_time_hkt": "2026-12-11 21:23:55 HKT",
+            "source": "Benzinga",
+            "url": "https://news.futunn.com/post/1007170713"
+          },
           {
             "title": "Charles Gasparino在社交媒体帖子中表示，将担任与英伟达相关委员会主席的民主党人将在新的一年披露更多关于该公司与中国关系的细节",
             "publish_time": 1796993893000,
             "publish_time_hkt": "2026-12-11 20:58:13 HKT",
             "source": "Benzinga",
             "url": "https://news.futunn.com/post/1007168214"
-          },
-          {
-            "title": "美银维持防御立场，等待美联储转向降息",
-            "publish_time": 1796991407000,
-            "publish_time_hkt": "2026-12-11 20:16:47 HKT",
-            "source": "金十数据",
-            "url": "https://news.futunn.com/post/1007165108"
-          },
-          {
-            "title": "从AI数据中心到整个美股：融资担忧蔓延，美元成避险赢家",
-            "publish_time": 1796991360000,
-            "publish_time_hkt": "2026-12-11 20:16:00 HKT",
-            "source": "华尔街见闻",
-            "url": "https://news.futunn.com/post/1007166679"
-          },
-          {
-            "title": "Bill Gates表示，明年网络攻击事件将处于高位水平，每周都可能发生某种安全事件——CNBC采访",
-            "publish_time": 1796989073000,
-            "publish_time_hkt": "2026-12-11 19:37:53 HKT",
-            "source": "Benzinga",
-            "url": "https://news.futunn.com/post/1007161407"
-          },
-          {
-            "title": "中国利用学术研究提升间谍能力？英国情报机构指出，一家与北京关系“密切”的研究所参与了260篇论文的发表：报告",
-            "publish_time": 1796988305000,
-            "publish_time_hkt": "2026-12-11 19:25:05 HKT",
-            "source": "Benzinga",
-            "url": "https://news.futunn.com/post/1007160227"
           }
         ]
       }

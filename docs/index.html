@@ -372,6 +372,37 @@
       color: var(--muted);
       font-size: 0.8rem;
     }
+
+    .container { max-width: 640px; }
+    @media (min-width: 900px) {
+      .container { max-width: 1100px; }
+      #cards-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+      #cards-container .card { margin-bottom: 0; }
+    }
+    body { padding: 8px; }
+    .card { padding: 10px 11px; margin-bottom: 8px; border-radius: 12px; }
+    .card.level-near { border-left-color: var(--amber); }
+    .card-header { margin-bottom: 6px; align-items: center; }
+    .stock-title { font-size: 0.98rem; }
+    .stock-code { font-size: 0.78rem; }
+    .badge { font-size: 0.7rem; padding: 2px 8px; }
+    .badge-near { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badges { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .signals { flex-direction: row; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .signal-item { font-size: 0.74rem; padding: 3px 8px; border-radius: 999px; }
+    .signal-item.sig-near { background: var(--amber-bg); border-color: var(--amber-border); color: #fde68a; }
+    .signal-item.sig-missing { background: var(--blue-bg); border-color: rgba(96,165,250,0.35); color: #bfdbfe; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .metrics-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 6px; }
+    .metrics-grid.compact .metric-box { padding: 5px 7px; border-radius: 8px; }
+    .metrics-grid.compact .metric-label { font-size: 0.66rem; }
+    .metrics-grid.compact .metric-value { font-size: 0.86rem; margin-top: 1px; }
+    .metric-sub { font-size: 0.64rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    details.fold { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 2px; }
+    details.fold > summary { font-size: 0.78rem; margin-top: 4px; }
+    .fold-body { padding-top: 6px; }
+    .filtered-note { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
+    header.top-bar { padding: 10px 12px; margin-bottom: 8px; }
+    .summary-chip { font-size: 0.72rem; padding: 3px 9px; }
   </style>
 </head>
 <body>
@@ -482,30 +513,6 @@
       container.innerHTML = parts.join("");
     }
 
-    function renderSummary(data) {
-      const stocks = data.stocks || [];
-      const counts = {
-        all: stocks.length,
-        risky: stocks.filter((s) => s.risk_level === "high" || s.risk_level === "medium" || s.risk_level === "error").length,
-        high: stocks.filter((s) => s.risk_level === "high" || s.risk_level === "error").length,
-        medium: stocks.filter((s) => s.risk_level === "medium").length
-      };
-
-      const bar = document.getElementById("summary-bar");
-      bar.innerHTML = `
-        <button class="summary-chip ${currentFilter === "all" ? "active" : ""}" data-filter="all">全部 (${counts.all})</button>
-        <button class="summary-chip ${currentFilter === "risky" ? "active" : ""}" data-filter="risky">有風險訊號 (${counts.risky})</button>
-        <span class="summary-chip">高風險 ${counts.high}</span>
-        <span class="summary-chip">注意 ${counts.medium}</span>
-      `;
-      bar.querySelectorAll("button[data-filter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentFilter = btn.getAttribute("data-filter");
-          renderAll(loadedData);
-        });
-      });
-    }
-
     function renderNorthbound(nb) {
       if (!nb || nb.status !== "ok" || !nb.latest) {
         return `<div class="missing-box">${escapeHtml((nb && nb.reason) || "資料缺失：無北水數據")}</div>`;
@@ -568,135 +575,281 @@
       `;
     }
 
-    function renderCard(stock) {
-      const level = stock.risk_level || "low";
-      const badgeText = RISK_LABELS[level] || "正常";
+    const NEAR_DEFAULT = 0.8;
+    const EPS = 1e-9;
+    const NEWS_ALIASES = {
+      "HK.00006": ["Power Assets"],
+      "HK.06823": ["香港電訊", "HKT Trust"],
+      "HK.02638": ["港燈", "HK Electric"],
+      "HK.00288": ["萬洲", "WH Group"],
+      "HK.00315": ["數碼通", "SmarTone"],
+      "HK.00384": ["中燃", "China Gas"],
+      "HK.00823": ["領展", "Link REIT"],
+      "HK.00778": ["置富", "Fortune REIT"],
+      "HK.00005": ["滙豐", "匯豐", "HSBC"],
+      "HK.02356": ["大新銀行", "Dah Sing"],
+      "HK.03415": ["GlobalX", "Global X", "標普500備兌"]
+    };
+    const T_FROM = "電訊燈萬國數碼業實領產銀標備兌匯滙豐氣團託";
+    const T_TO   = "电讯灯万国数码业实领产银标备兑汇汇丰气团托";
+    const T2S = {};
+    for (let i = 0; i < T_FROM.length; i++) T2S[T_FROM[i]] = T_TO[i];
+
+    function normText(s) {
+      return String(s || "").toLowerCase().split("").map((c) => T2S[c] || c).join("");
+    }
+
+    function coreName(name) {
+      return String(name || "").replace(/\s*-\s*[A-Za-z]{1,3}$/, "").trim();
+    }
+
+    function newsKeywords(stock) {
+      const list = [];
+      const core = coreName(stock.name);
+      if (core.length >= 2) list.push(core);
+      (NEWS_ALIASES[stock.code] || []).forEach((a) => list.push(a));
+      return list.map(normText).filter((x) => x.length >= 2);
+    }
+
+    function codeMatches(title, code) {
+      const digits = String(code || "").replace(/^HK\./, "");
+      if (!digits) return false;
+      const noZero = digits.replace(/^0+/, "");
+      const re5 = new RegExp("(^|\\D)" + digits + "(\\D|$)");
+      const re4 = noZero.length >= 4 ? new RegExp("(^|\\D)" + noZero + "(\\D|$)") : null;
+      return re5.test(title) || (re4 ? re4.test(title) : false);
+    }
+
+    function splitNews(stock, items) {
+      const kws = newsKeywords(stock);
+      const kept = [];
+      const hidden = [];
+      (items || []).forEach((n) => {
+        const t = normText(n.title);
+        if (codeMatches(t, stock.code) || kws.some((kw) => t.includes(kw))) kept.push(n);
+        else hidden.push(n);
+      });
+      return { kept, hidden };
+    }
+
+    function toNum(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return null;
+      return Number(v);
+    }
+
+    function computeNear(stock, rules) {
+      const sigs = stock.signals || [];
+      if (sigs.some((s) => String(s.label || "").includes("接近"))) return [];
+      const ratio = toNum(rules && rules.near_ratio) ?? NEAR_DEFAULT;
       const q = stock.quote || {};
       const k = stock.kline || {};
+      const nb = stock.northbound || {};
+      const out = [];
 
-      const signals = stock.signals || [];
-      const signalsHtml = signals.length
-        ? signals.map((s) => `
-            <div class="signal-item sig-${escapeHtml(s.level || "info")}">
-              <strong>${escapeHtml(s.label)}</strong>：${escapeHtml(s.detail)}
-            </div>
-          `).join("")
-        : `<div class="signal-item">暫無異常風險訊號</div>`;
+      const checkDrop = (label, val, thr, unit) => {
+        val = toNum(val); thr = toNum(thr);
+        if (val === null || thr === null) return;
+        const warn = thr * ratio;
+        if (val > thr + EPS && val <= warn + EPS) {
+          out.push({ level: "near", label: `接近${label}`, detail: `${val.toFixed(2)}${unit}（門檻 ${thr}${unit}，警示線 ${warn.toFixed(2)}${unit}）` });
+        }
+      };
+      checkDrop("單日跌幅門檻", q.daily_change_pct, rules.daily_drop_pct, "%");
+      checkDrop("近5日跌幅門檻", k.five_day_change_pct, rules.five_day_drop_pct, "%");
+      if (nb.status === "ok") {
+        checkDrop("北水單日減持門檻", nb.hold_ratio_1d_diff, rules.northbound_1d_drop_pp, "pp");
+        checkDrop("北水近10筆減持門檻", nb.hold_ratio_window_diff, rules.northbound_window_drop_pp, "pp");
+      }
+      const vr = toNum(k.volume_ratio_20d);
+      const vthr = toNum(rules.volume_spike_ratio);
+      if (vr !== null && vthr !== null) {
+        const warn = vthr * ratio;
+        if (vr < vthr - EPS && vr >= warn - EPS) {
+          out.push({ level: "near", label: "接近成交量放大門檻", detail: `${vr.toFixed(2)}x（門檻 ${vthr}x，警示線 ${warn.toFixed(2)}x）` });
+        }
+      }
+      return out;
+    }
+
+    function hasMissing(stock) {
+      const q = stock.quote || {};
+      const k = stock.kline || {};
+      const nb = stock.northbound || {};
+      return q.status !== "ok" || k.status !== "ok" || nb.status !== "ok";
+    }
+
+    function isRisky(s) {
+      return s.risk_level === "high" || s.risk_level === "medium" || s.risk_level === "error";
+    }
+
+    function rankOf(s) {
+      if (s.risk_level === "high" || s.risk_level === "error") return 0;
+      if (s.risk_level === "medium") return 1;
+      if ((s._near || []).length > 0) return 2;
+      return 3;
+    }
+
+    function renderSummary(data) {
+      const stocks = data.stocks || [];
+      const counts = {
+        all: stocks.length,
+        risky: stocks.filter(isRisky).length,
+        near: stocks.filter((s) => (s._near || []).length > 0).length,
+        high: stocks.filter((s) => s.risk_level === "high" || s.risk_level === "error").length,
+        medium: stocks.filter((s) => s.risk_level === "medium").length,
+        missing: stocks.filter(hasMissing).length
+      };
+      const chip = (f, text) => `<button class="summary-chip ${currentFilter === f ? "active" : ""}" data-filter="${f}">${text}</button>`;
+      const bar = document.getElementById("summary-bar");
+      bar.innerHTML = `
+        ${chip("all", `全部 (${counts.all})`)}
+        ${chip("risky", `有風險訊號 (${counts.risky})`)}
+        ${chip("near", `接近門檻 (${counts.near})`)}
+        <span class="summary-chip">高風險 ${counts.high}</span>
+        <span class="summary-chip">注意 ${counts.medium}</span>
+        <span class="summary-chip">資料缺失 ${counts.missing}</span>
+      `;
+      bar.querySelectorAll("button[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter");
+          renderAll(loadedData);
+        });
+      });
+    }
+
+    function renderCard(stock) {
+      const level = stock.risk_level || "low";
+      const near = stock._near || [];
+      const isNearOnly = level === "low" && near.length > 0;
+      const cardLevel = isNearOnly ? "near" : level;
+      const q = stock.quote || {};
+      const k = stock.kline || {};
+      const nb = stock.northbound || {};
+
+      const badges = [`<span class="badge badge-${escapeHtml(level)}">${escapeHtml(RISK_LABELS[level] || "正常")}</span>`];
+      if (near.length > 0) badges.push(`<span class="badge badge-near">接近門檻</span>`);
+
+      const sigList = [...(stock.signals || []), ...near];
+      const sigChips = sigList.map((s) => `
+        <div class="signal-item sig-${escapeHtml(s.level || "info")}"><strong>${escapeHtml(s.label)}</strong>：${escapeHtml(s.detail)}</div>`);
+      if (nb.status !== "ok") {
+        const reason = nb.reason || "資料缺失：無北水數據";
+        sigChips.push(`<div class="signal-item sig-missing" title="${escapeHtml(reason)}">北水：${escapeHtml(reason)}</div>`);
+      }
+      if (q.status !== "ok") sigChips.push(`<div class="signal-item sig-missing">${escapeHtml(q.reason || "報價資料缺失")}</div>`);
+      if (k.status !== "ok") sigChips.push(`<div class="signal-item sig-missing">${escapeHtml(k.reason || "K線資料缺失")}</div>`);
+      if (sigList.length === 0 && nb.status === "ok" && q.status === "ok" && k.status === "ok") {
+        sigChips.unshift(`<div class="signal-item">暫無異常風險訊號</div>`);
+      }
 
       const dailyChg = fmtPct(q.daily_change_pct);
       const fiveDayChg = fmtPct(k.five_day_change_pct);
       const volRatioText = k.volume_ratio_20d !== null && k.volume_ratio_20d !== undefined
-        ? `${Number(k.volume_ratio_20d).toFixed(2)}x`
-        : "資料缺失";
+        ? `${Number(k.volume_ratio_20d).toFixed(2)}x` : "資料缺失";
 
-      const quoteMissingHtml = q.status !== "ok"
-        ? `<div class="missing-box" style="margin-bottom:8px;">${escapeHtml(q.reason || "資料缺失")}</div>`
-        : "";
-      const klineMissingHtml = k.status !== "ok"
-        ? `<div class="missing-box" style="margin-bottom:8px;">${escapeHtml(k.reason || "資料缺失")}</div>`
-        : "";
+      const nbOk = nb.status === "ok" && nb.latest;
+      const nbRatio = nbOk ? fmtNum(nb.latest.hold_ratio, 2, "%") : "資料缺失";
+      const d1 = nbOk ? nb.hold_ratio_1d_diff : null;
+      const d1Text = d1 === null || d1 === undefined ? "—" : `${d1 > 0 ? "+" : ""}${Number(d1).toFixed(3)}pp`;
+      const d1Cls = d1 < 0 ? "val-neg" : (d1 > 0 ? "val-pos" : "");
+      const nbAmt = nbOk ? fmtAmount(nb.latest.net_buy_amount) : "資料缺失";
 
       const statusText = q.status === "ok"
-        ? `${q.suspension ? "停牌" : "正常交易"} (${escapeHtml(q.sec_status || "-")})`
-        : "資料缺失";
+        ? `${q.suspension ? "停牌" : "正常交易"} (${escapeHtml(q.sec_status || "-")})` : "資料缺失";
 
       const divs = stock.dividends || [];
       const earns = stock.earnings || [];
       const calHtml = (divs.length === 0 && earns.length === 0)
         ? `<div class="muted">未來 14 日無除淨、未來 30 日無業績紀錄</div>`
         : [
-            ...divs.map((d) => `
-              <div class="event-item">
-                <strong>除淨日：${escapeHtml(d.ex_date || "資料缺失")}</strong>
-                ｜派息日：${escapeHtml(d.dividend_payable_date || "-")}
-                ｜${escapeHtml(d.statement || "-")}
-              </div>
-            `),
-            ...earns.map((e) => `
-              <div class="event-item">
-                <strong>業績日：${escapeHtml(e.earnings_date || "資料缺失")}</strong>
-                ｜財報期：${escapeHtml(e.period_text || "-")}
-                ｜時段：${escapeHtml(e.pub_type || "-")}
-                ｜${e.published ? "已公佈" : "未公佈"}
-              </div>
-            `)
+            ...divs.map((d) => `<div class="event-item"><strong>除淨日：${escapeHtml(d.ex_date || "資料缺失")}</strong>｜派息日：${escapeHtml(d.dividend_payable_date || "-")}｜${escapeHtml(d.statement || "-")}</div>`),
+            ...earns.map((e) => `<div class="event-item"><strong>業績日：${escapeHtml(e.earnings_date || "資料缺失")}</strong>｜財報期：${escapeHtml(e.period_text || "-")}｜時段：${escapeHtml(e.pub_type || "-")}｜${e.published ? "已公佈" : "未公佈"}</div>`)
           ].join("");
 
       const news = stock.news || {};
       let newsHtml = "";
+      let newsCount = 0;
       if (news.status !== "ok") {
         newsHtml = `<div class="missing-box">${escapeHtml(news.reason || "資料缺失")}</div>`;
-      } else if (!news.items || news.items.length === 0) {
-        newsHtml = `<div class="muted">近期無相關新聞</div>`;
       } else {
-        newsHtml = `<ul class="news-list">` + news.items.map((n) => `
+        const { kept, hidden } = splitNews(stock, news.items || []);
+        newsCount = kept.length;
+        const li = (n) => `
           <li class="news-item">
             <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>
             <div class="news-meta">${escapeHtml(n.source)} ｜ ${escapeHtml(n.publish_time_hkt || "資料缺失")}</div>
-          </li>
-        `).join("") + `</ul>`;
+          </li>`;
+        newsHtml = kept.length
+          ? `<ul class="news-list">${kept.map(li).join("")}</ul>`
+          : `<div class="muted">近期無直接相關新聞</div>`;
+        if (hidden.length > 0) {
+          newsHtml += `<div class="filtered-note">已過濾 ${hidden.length} 則不相關新聞
+            <details><summary>查看被過濾新聞</summary><ul class="news-list">${hidden.map(li).join("")}</ul></details></div>`;
+        }
       }
 
       return `
-        <article class="card level-${escapeHtml(level)}">
+        <article class="card level-${escapeHtml(cardLevel)}">
           <div class="card-header">
             <div>
               <span class="stock-title">${escapeHtml(stock.name || "未知名稱")}</span>
               <span class="stock-code">${escapeHtml(stock.code)}</span>
             </div>
-            <span class="badge badge-${escapeHtml(level)}">${escapeHtml(badgeText)}</span>
+            <div class="badges">${badges.join("")}</div>
           </div>
 
-          <div class="signals">${signalsHtml}</div>
+          <div class="signals">${sigChips.join("")}</div>
 
-          ${quoteMissingHtml}
-          ${klineMissingHtml}
-
-          <div class="metrics-grid">
+          <div class="metrics-grid compact">
             <div class="metric-box">
-              <div class="metric-label">最新價 / 昨收</div>
-              <div class="metric-value">${fmtNum(q.last_price, 3)} / ${fmtNum(q.prev_close_price, 3)}</div>
+              <div class="metric-label">最新價</div>
+              <div class="metric-value">${fmtNum(q.last_price, 3)}</div>
+              <div class="metric-sub">昨收 ${fmtNum(q.prev_close_price, 3)}</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">當日升跌幅 / 近5日升跌幅</div>
-              <div class="metric-value">
-                <span class="${dailyChg.cls}">${escapeHtml(dailyChg.text)}</span>
-                <span class="muted"> / </span>
-                <span class="${fiveDayChg.cls}">${escapeHtml(fiveDayChg.text)}</span>
+              <div class="metric-label">當日升跌</div>
+              <div class="metric-value ${dailyChg.cls}">${escapeHtml(dailyChg.text)}</div>
+              <div class="metric-sub">振幅 ${fmtNum(q.amplitude, 2, "%")}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">近5日升跌</div>
+              <div class="metric-value ${fiveDayChg.cls}">${escapeHtml(fiveDayChg.text)}</div>
+              <div class="metric-sub">&nbsp;</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">量比 (20日)</div>
+              <div class="metric-value">${escapeHtml(volRatioText)}</div>
+              <div class="metric-sub">量 ${escapeHtml(fmtVolume(q.volume))}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">北水持股</div>
+              <div class="metric-value">${escapeHtml(nbRatio)}</div>
+              <div class="metric-sub"><span class="${d1Cls}">單日 ${escapeHtml(d1Text)}</span></div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">北水淨買入</div>
+              <div class="metric-value" style="font-size:0.8rem;">${escapeHtml(nbAmt)}</div>
+              <div class="metric-sub">${nbOk ? escapeHtml(String(nb.latest.time_hkt || "").slice(0, 10)) : "&nbsp;"}</div>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>更多數據（高低、換手、北水明細、除淨業績）</summary>
+            <div class="fold-body">
+              <div class="metrics-grid">
+                <div class="metric-box"><div class="metric-label">最高 / 最低</div><div class="metric-value">${fmtNum(q.high_price, 3)} / ${fmtNum(q.low_price, 3)}</div></div>
+                <div class="metric-box"><div class="metric-label">換手率 / 狀態</div><div class="metric-value" style="font-size:0.8rem;">${fmtNum(q.turnover_rate, 3, "%")} / ${escapeHtml(statusText)}</div></div>
+                <div class="metric-box"><div class="metric-label">報價時間 (HKT)</div><div class="metric-value" style="font-size:0.76rem;">${escapeHtml(q.data_time_hkt || "資料缺失")}</div></div>
               </div>
+              <div class="section"><div class="section-title">北水數據</div>${renderNorthbound(stock.northbound)}</div>
+              <div class="section"><div class="section-title">近期除淨（14日）與業績（30日）</div>${calHtml}</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">最高 / 最低 / 振幅</div>
-              <div class="metric-value">${fmtNum(q.high_price, 3)} / ${fmtNum(q.low_price, 3)} / ${fmtNum(q.amplitude, 2, "%")}</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-label">成交量 / 20日均量比</div>
-              <div class="metric-value">${escapeHtml(fmtVolume(q.volume))} / ${escapeHtml(volRatioText)}</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-label">換手率 / 交易狀態</div>
-              <div class="metric-value">${fmtNum(q.turnover_rate, 3, "%")} / ${escapeHtml(statusText)}</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-label">報價時間 (HKT)</div>
-              <div class="metric-value" style="font-size:0.78rem;">${escapeHtml(q.data_time_hkt || "資料缺失")}</div>
-            </div>
-          </div>
+          </details>
 
-          <div class="section">
-            <div class="section-title">北水數據（港股通持股紀錄）</div>
-            ${renderNorthbound(stock.northbound)}
-          </div>
-
-          <div class="section">
-            <div class="section-title">近期除淨（14日）與業績（30日）</div>
-            ${calHtml}
-          </div>
-
-          <div class="section">
-            <div class="section-title">最新相關新聞</div>
-            ${newsHtml}
-          </div>
+          <details class="fold">
+            <summary>相關新聞（${newsCount}）</summary>
+            <div class="fold-body">${newsHtml}</div>
+          </details>
         </article>
       `;
     }
@@ -715,6 +868,8 @@
           <li><strong>臨近除淨（注意）</strong>：未來 <code>${escapeHtml(r.upcoming_dividend_days)}</code> 日內有除淨日（<code>ex_date</code>）。</li>
           <li><strong>臨近業績（注意）</strong>：未來 <code>${escapeHtml(r.upcoming_earnings_days)}</code> 日內有業績公佈日（<code>earnings_date</code>）。</li>
           <li><strong>北水持股明顯下降（注意）</strong>：北水持股比例單日變動 &le; <code>${escapeHtml(r.northbound_1d_drop_pp)}</code> 百分點，或近 10 筆區間變動 &le; <code>${escapeHtml(r.northbound_window_drop_pp)}</code> 百分點。</li>
+          <li><strong>接近門檻（提示）</strong>：數值達到門檻的 <code>${escapeHtml(r.near_ratio ?? NEAR_DEFAULT)}</code> 倍但未觸發時，顯示黃色「接近門檻」。</li>
+          <li><strong>新聞篩選</strong>：只顯示標題含股票代號、公司名稱或常用簡稱的新聞，其餘折疊於「已過濾」。</li>
           <li><strong>資料缺失處理</strong>：任何指令失敗或欄位缺失皆直接標示「資料缺失」及原因，絕不以舊數據或推測值填補。</li>
         </ul>
       `;
@@ -724,22 +879,23 @@
       document.getElementById("updated-time").textContent =
         `整體更新時間：${data.updated_at_hkt || "資料缺失"}`;
 
+      const rules = data.rules || {};
+      (data.stocks || []).forEach((s) => { s._near = computeNear(s, rules); });
+
       renderGlobalAlerts(data);
       renderSummary(data);
 
-      const stocks = data.stocks || [];
-      const filtered = currentFilter === "risky"
-        ? stocks.filter((s) => s.risk_level === "high" || s.risk_level === "medium" || s.risk_level === "error")
-        : stocks;
+      let stocks = (data.stocks || []).map((s, i) => ({ s, i }))
+        .sort((x, y) => rankOf(x.s) - rankOf(y.s) || x.i - y.i).map((o) => o.s);
+      if (currentFilter === "risky") stocks = stocks.filter(isRisky);
+      else if (currentFilter === "near") stocks = stocks.filter((s) => (s._near || []).length > 0);
 
       const container = document.getElementById("cards-container");
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="card"><div class="muted">目前篩選條件下無符合股票。</div></div>`;
-      } else {
-        container.innerHTML = filtered.map(renderCard).join("");
-      }
+      container.innerHTML = stocks.length === 0
+        ? `<div class="card"><div class="muted">目前篩選條件下無符合股票。</div></div>`
+        : stocks.map(renderCard).join("");
 
-      renderRules(data.rules);
+      renderRules(rules);
     }
 
     async function init() {
