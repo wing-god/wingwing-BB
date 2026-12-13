@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-11 22:22:03 HKT",
-  "updated_date_hkt": "2026-12-11",
+  "updated_at_hkt": "2026-12-13 17:03:30 HKT",
+  "updated_date_hkt": "2026-12-13",
   "auth_status": "ok",
   "auth_message": null,
   "calendar_status": {
@@ -55,16 +55,24 @@
         "status": "ok",
         "reason": null,
         "latest": {
-          "timestamp": 1796832000,
-          "date_hkt": "2026-12-10",
-          "time_hkt": "2026-12-10 00:00:00 HKT",
-          "hold_ratio": 8.59,
-          "net_buy_vol": -99500,
-          "net_buy_amount": -6665766.583
+          "timestamp": 1796918400,
+          "date_hkt": "2026-12-11",
+          "time_hkt": "2026-12-11 00:00:00 HKT",
+          "hold_ratio": 8.58,
+          "net_buy_vol": -266000,
+          "net_buy_amount": -17728776.046
         },
         "hold_ratio_1d_diff": -0.01,
-        "hold_ratio_window_diff": -0.01,
+        "hold_ratio_window_diff": -0.02,
         "records": [
+          {
+            "timestamp": 1796918400,
+            "date_hkt": "2026-12-11",
+            "time_hkt": "2026-12-11 00:00:00 HKT",
+            "hold_ratio": 8.58,
+            "net_buy_vol": -266000,
+            "net_buy_amount": -17728776.046
+          },
           {
             "timestamp": 1796832000,
             "date_hkt": "2026-12-10",
@@ -136,14 +144,6 @@
             "hold_ratio": 8.6,
             "net_buy_vol": -131000,
             "net_buy_amount": -8449360.668
-          },
-          {
-            "timestamp": 1795708800,
-            "date_hkt": "2026-11-27",
-            "time_hkt": "2026-11-27 00:00:00 HKT",
-            "hold_ratio": 8.6,
-            "net_buy_vol": -113500,
-            "net_buy_amount": -7396416.186
           }
         ]
       },
@@ -409,16 +409,24 @@
         "status": "ok",
         "reason": null,
         "latest": {
-          "timestamp": 1796832000,
-          "date_hkt": "2026-12-10",
-          "time_hkt": "2026-12-10 00:00:00 HKT",
-          "hold_ratio": 6.28,
-          "net_buy_vol": -27456000,
-          "net_buy_amount": -183207897.568
+          "timestamp": 1796918400,
+          "date_hkt": "2026-12-11",
+          "time_hkt": "2026-12-11 00:00:00 HKT",
+          "hold_ratio": 6.27,
+          "net_buy_vol": -1507000,
+          "net_buy_amount": -10038681.521
         },
-        "hold_ratio_1d_diff": -0.22,
+        "hold_ratio_1d_diff": -0.01,
         "hold_ratio_window_diff": -0.39,
         "records": [
+          {
+            "timestamp": 1796918400,
+            "date_hkt": "2026-12-11",
+            "time_hkt": "2026-12-11 00:00:00 HKT",
+            "hold_ratio": 6.27,
+            "net_buy_vol": -1507000,
+            "net_buy_amount": -10038681.521
+          },
           {
             "timestamp": 1796832000,
             "date_hkt": "2026-12-10",
@@ -490,14 +498,6 @@
             "hold_ratio": 6.66,
             "net_buy_vol": -1865500,
             "net_buy_amount": -12673398.695
-          },
-          {
-            "timestamp": 1795708800,
-            "date_hkt": "2026-11-27",
-            "time_hkt": "2026-11-27 00:00:00 HKT",
-            "hold_ratio": 6.67,
-            "net_buy_vol": 1042000,
-            "net_buy_amount": 7056495.87
           }
         ]
       },
@@ -596,9 +596,9 @@
         "status": "missing",
         "reason": "資料缺失：缺少欄位 net_buy_vol",
         "latest": {
-          "timestamp": 1796832000,
-          "date_hkt": "2026-12-10",
-          "time_hkt": "2026-12-10 00:00:00 HKT",
+          "timestamp": 1796918400,
+          "date_hkt": "2026-12-11",
+          "time_hkt": "2026-12-11 00:00:00 HKT",
           "hold_ratio": 0.06,
           "net_buy_vol": null,
           "net_buy_amount": 0.0
@@ -606,6 +606,14 @@
         "hold_ratio_1d_diff": 0.0,
         "hold_ratio_window_diff": 0.0,
         "records": [
+          {
+            "timestamp": 1796918400,
+            "date_hkt": "2026-12-11",
+            "time_hkt": "2026-12-11 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
           {
             "timestamp": 1796832000,
             "date_hkt": "2026-12-10",
@@ -677,14 +685,6 @@
             "hold_ratio": 0.06,
             "net_buy_vol": null,
             "net_buy_amount": 0.0
-          },
-          {
-            "timestamp": 1795708800,
-            "date_hkt": "2026-11-27",
-            "time_hkt": "2026-11-27 00:00:00 HKT",
-            "hold_ratio": 0.06,
-            "net_buy_vol": null,
-            "net_buy_amount": 0.0
           }
         ]
       },
@@ -736,15 +736,8 @@
     {
       "code": "HK.00384",
       "name": "中國燃氣",
-      "risk_level": "near",
-      "signals": [
-        {
-          "code": "NEAR_NORTHBOUND_DROP",
-          "level": "near",
-          "label": "接近門檻",
-          "detail": "北水近10筆變動 -0.400 百分點（門檻 -0.5）"
-        }
-      ],
+      "risk_level": "low",
+      "signals": [],
       "quote": {
         "status": "ok",
         "reason": null,
@@ -777,16 +770,24 @@
         "status": "ok",
         "reason": null,
         "latest": {
-          "timestamp": 1796832000,
-          "date_hkt": "2026-12-10",
-          "time_hkt": "2026-12-10 00:00:00 HKT",
-          "hold_ratio": 14.81,
-          "net_buy_vol": 2674600,
-          "net_buy_amount": 13652581.855
+          "timestamp": 1796918400,
+          "date_hkt": "2026-12-11",
+          "time_hkt": "2026-12-11 00:00:00 HKT",
+          "hold_ratio": 14.97,
+          "net_buy_vol": 8781600,
+          "net_buy_amount": 44775980.256
         },
-        "hold_ratio_1d_diff": 0.06,
-        "hold_ratio_window_diff": -0.4,
+        "hold_ratio_1d_diff": 0.16,
+        "hold_ratio_window_diff": -0.19,
         "records": [
+          {
+            "timestamp": 1796918400,
+            "date_hkt": "2026-12-11",
+            "time_hkt": "2026-12-11 00:00:00 HKT",
+            "hold_ratio": 14.97,
+            "net_buy_vol": 8781600,
+            "net_buy_amount": 44775980.256
+          },
           {
             "timestamp": 1796832000,
             "date_hkt": "2026-12-10",
@@ -858,14 +859,6 @@
             "hold_ratio": 15.16,
             "net_buy_vol": -2884400,
             "net_buy_amount": -14550246.922
-          },
-          {
-            "timestamp": 1795708800,
-            "date_hkt": "2026-11-27",
-            "time_hkt": "2026-11-27 00:00:00 HKT",
-            "hold_ratio": 15.21,
-            "net_buy_vol": -3851200,
-            "net_buy_amount": -17763791.994
           }
         ]
       },
@@ -1150,16 +1143,24 @@
         "status": "ok",
         "reason": null,
         "latest": {
-          "timestamp": 1796832000,
-          "date_hkt": "2026-12-10",
-          "time_hkt": "2026-12-10 00:00:00 HKT",
-          "hold_ratio": 8.97,
-          "net_buy_vol": -381200,
-          "net_buy_amount": -48693639.688
+          "timestamp": 1796918400,
+          "date_hkt": "2026-12-11",
+          "time_hkt": "2026-12-11 00:00:00 HKT",
+          "hold_ratio": 8.96,
+          "net_buy_vol": -1457948,
+          "net_buy_amount": -179764411.598
         },
-        "hold_ratio_1d_diff": 0.0,
+        "hold_ratio_1d_diff": -0.01,
         "hold_ratio_window_diff": 0.0,
         "records": [
+          {
+            "timestamp": 1796918400,
+            "date_hkt": "2026-12-11",
+            "time_hkt": "2026-12-11 00:00:00 HKT",
+            "hold_ratio": 8.96,
+            "net_buy_vol": -1457948,
+            "net_buy_amount": -179764411.598
+          },
           {
             "timestamp": 1796832000,
             "date_hkt": "2026-12-10",
@@ -1231,14 +1232,6 @@
             "hold_ratio": 8.96,
             "net_buy_vol": -600008,
             "net_buy_amount": -78356707.098
-          },
-          {
-            "timestamp": 1795708800,
-            "date_hkt": "2026-11-27",
-            "time_hkt": "2026-11-27 00:00:00 HKT",
-            "hold_ratio": 8.97,
-            "net_buy_vol": 834400,
-            "net_buy_amount": 108015112.084
           }
         ]
       },
@@ -1250,11 +1243,25 @@
         "filtered_out_count": 0,
         "items": [
           {
-            "title": "汇丰控股（00005.HK）12月10日注销80万股回购股份",
-            "publish_time": 1796978574000,
-            "publish_time_hkt": "2026-12-11 16:42:54 HKT",
+            "title": "大型银行、Principal Financial、IREN、Brighthouse领跌：本周金融板块综述",
+            "publish_time": 1797087638000,
+            "publish_time_hkt": "2026-12-12 23:00:38 HKT",
+            "source": "Seeking Alpha",
+            "url": "https://news.futunn.com/post/1007235420"
+          },
+          {
+            "title": "汇丰控股（HSBC.US）12月11日回购162万股 累计回购耗资约5.19亿美元",
+            "publish_time": 1797060542000,
+            "publish_time_hkt": "2026-12-12 15:29:02 HKT",
             "source": "金吾财讯",
-            "url": "https://news.futunn.com/post/1007141039"
+            "url": "https://news.futunn.com/post/1007220951"
+          },
+          {
+            "title": "香港银行：最优惠利率和存款利率上调：并不意外且盈利影响有限",
+            "publish_time": 1796997829000,
+            "publish_time_hkt": "2026-12-11 22:03:49 HKT",
+            "source": "南方东英",
+            "url": "https://news.futunn.com/post/1007207046"
           },
           {
             "title": "更新：市场动态：贝莱德及其他银行收购GM3 6.19亿美元债券的部分份额",
@@ -1269,20 +1276,6 @@
             "publish_time_hkt": "2026-12-11 17:26:00 HKT",
             "source": "Seeking Alpha",
             "url": "https://news.futunn.com/post/1007161249"
-          },
-          {
-            "title": "Global Equities Roundup: Market Talk",
-            "publish_time": 1796978280000,
-            "publish_time_hkt": "2026-12-11 16:38:00 HKT",
-            "source": "WSJ",
-            "url": "https://news.futunn.com/post/1007139353"
-          },
-          {
-            "title": "汇丰控股(00005)12月10日斥资2554.2万港元回购20万股",
-            "publish_time": 1796977966000,
-            "publish_time_hkt": "2026-12-11 16:32:46 HKT",
-            "source": "智通财经",
-            "url": "https://news.futunn.com/post/1007138994"
           }
         ]
       }
@@ -1324,16 +1317,24 @@
         "status": "ok",
         "reason": null,
         "latest": {
-          "timestamp": 1796832000,
-          "date_hkt": "2026-12-10",
-          "time_hkt": "2026-12-10 00:00:00 HKT",
+          "timestamp": 1796918400,
+          "date_hkt": "2026-12-11",
+          "time_hkt": "2026-12-11 00:00:00 HKT",
           "hold_ratio": 0.34,
-          "net_buy_vol": -17600,
-          "net_buy_amount": -239206.619
+          "net_buy_vol": -16800,
+          "net_buy_amount": -225052.792
         },
-        "hold_ratio_1d_diff": -0.01,
+        "hold_ratio_1d_diff": 0.0,
         "hold_ratio_window_diff": 0.04,
         "records": [
+          {
+            "timestamp": 1796918400,
+            "date_hkt": "2026-12-11",
+            "time_hkt": "2026-12-11 00:00:00 HKT",
+            "hold_ratio": 0.34,
+            "net_buy_vol": -16800,
+            "net_buy_amount": -225052.792
+          },
           {
             "timestamp": 1796832000,
             "date_hkt": "2026-12-10",
@@ -1405,14 +1406,6 @@
             "hold_ratio": 0.3,
             "net_buy_vol": -6400,
             "net_buy_amount": -87494.757
-          },
-          {
-            "timestamp": 1795708800,
-            "date_hkt": "2026-11-27",
-            "time_hkt": "2026-11-27 00:00:00 HKT",
-            "hold_ratio": 0.3,
-            "net_buy_vol": 8400,
-            "net_buy_amount": 111317.652
           }
         ]
       },
@@ -1520,39 +1513,39 @@
         "filtered_out_count": 0,
         "items": [
           {
-            "title": "苹果股价周五走势如何？",
-            "publish_time": 1796997472000,
-            "publish_time_hkt": "2026-12-11 21:57:52 HKT",
+            "title": "大卫·萨克斯表示，开放模型正因封闭实验室的安全漏洞而受到惩罚。",
+            "publish_time": 1797145610000,
+            "publish_time_hkt": "2026-12-13 15:06:50 HKT",
             "source": "Benzinga",
-            "url": "https://news.futunn.com/post/1007173499"
+            "url": "https://news.futunn.com/post/1007239212"
           },
           {
-            "title": "投资者约瑟夫·卡尔森表示，随着人工智能云领域的竞争对手面临5150亿美元的支出削减，亚马逊有望成为最大赢家。",
-            "publish_time": 1796996671000,
-            "publish_time_hkt": "2026-12-11 21:44:31 HKT",
+            "title": "“我们都应感到担忧”：200多位专家抨击Anthropic和OpenAI实施密码学研究限制",
+            "publish_time": 1797142874000,
+            "publish_time_hkt": "2026-12-13 14:21:14 HKT",
             "source": "Benzinga",
-            "url": "https://news.futunn.com/post/1007172652"
+            "url": "https://news.futunn.com/post/1007238954"
           },
           {
-            "title": "大幅砍仓英伟达、逢低加码Anthropic！175亿美元科技基金看好模型公司接棒AI行情",
-            "publish_time": 1796995746000,
-            "publish_time_hkt": "2026-12-11 21:29:06 HKT",
+            "title": "“零人药企”要来了？前微软研究员预言：AI实验室或成新一代制药巨头",
+            "publish_time": 1797141073000,
+            "publish_time_hkt": "2026-12-13 13:51:13 HKT",
+            "source": "财联社",
+            "url": "https://news.futunn.com/post/1007238525"
+          },
+          {
+            "title": "如果AI破灭，就选Cloud 9—美银Hartnett选出美股“避险之选”",
+            "publish_time": 1797132120000,
+            "publish_time_hkt": "2026-12-13 11:22:00 HKT",
             "source": "华尔街见闻",
-            "url": "https://news.futunn.com/post/1007171009"
+            "url": "https://news.futunn.com/post/1007237981"
           },
           {
-            "title": "周五英伟达股票发生了什么？",
-            "publish_time": 1796995435000,
-            "publish_time_hkt": "2026-12-11 21:23:55 HKT",
-            "source": "Benzinga",
-            "url": "https://news.futunn.com/post/1007170713"
-          },
-          {
-            "title": "Charles Gasparino在社交媒体帖子中表示，将担任与英伟达相关委员会主席的民主党人将在新的一年披露更多关于该公司与中国关系的细节",
-            "publish_time": 1796993893000,
-            "publish_time_hkt": "2026-12-11 20:58:13 HKT",
-            "source": "Benzinga",
-            "url": "https://news.futunn.com/post/1007168214"
+            "title": "物理AI站上主舞台！CES 2027机器人展区扩容 三星、LG、宇树、智元将亮相",
+            "publish_time": 1797124085000,
+            "publish_time_hkt": "2026-12-13 09:08:05 HKT",
+            "source": "财联社",
+            "url": "https://news.futunn.com/post/1007236947"
           }
         ]
       }
