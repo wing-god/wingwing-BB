@@ -15,10 +15,34 @@ body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:-a
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chip{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--inner);color:var(--text);cursor:pointer;text-decoration:none;font-family:inherit}
 .chip.active{border-color:var(--blue);background:var(--blue-bg)}
-.grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
-@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1500px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid{display:flex;gap:12px;align-items:flex-start}
+.grid.single{display:block}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.pos2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pos{background:var(--inner);border:1px solid var(--border);border-radius:9px;padding:6px 8px;min-width:0}
+.pl{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)}
+.pl b{color:var(--text);font-variant-numeric:tabular-nums}
+.track{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(148,163,184,.25),rgba(148,163,184,.12));margin:6px 0 3px}
+.mk{position:absolute;top:-3px;width:4px;height:12px;border-radius:2px;background:var(--blue);transform:translateX(-50%)}
+.pz{display:flex;justify-content:space-between;font-size:.6rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:14px}
+table.tbl{border-collapse:collapse;width:100%;font-size:.8rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl th,table.tbl td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:right}
+table.tbl th{position:sticky;top:0;background:var(--card);color:var(--muted);font-weight:600;cursor:pointer;font-size:.74rem;user-select:none}
+table.tbl th.on{color:var(--blue)}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+table.tbl tr.warn td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+table.tbl tr.bad td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+table.tbl tr.ok td:first-child{box-shadow:inset 4px 0 0 var(--green)}
+table.tbl tr.na td:first-child{box-shadow:inset 4px 0 0 var(--muted)}
+table.tbl td.na{color:var(--muted)}
+.health{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:12px}
+.health h2{font-size:.9rem;margin:0 0 8px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.hbox{background:var(--inner);border:1px solid var(--border);border-radius:9px;padding:6px 8px}
+.hbox .lb{font-size:.68rem}.hbox .vl{font-size:.88rem}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:var(--red)}
 .card{background:var(--card);border:1px solid var(--border);border-left-width:5px;border-left-color:var(--green);border-radius:14px;padding:12px}
 .card.warn{border-left-color:var(--amber)}
 .card.bad{border-left-color:var(--red)}
@@ -57,11 +81,12 @@ summary{cursor:pointer;font-size:.78rem;color:var(--blue)}
     <div class="sub" id="upd">載入中...</div>
     <div class="chips" id="chips"></div>
   </div>
-  <div id="list" class="grid"></div>
+  <div id="list" class="grid single"></div>
+  <div id="health"></div>
   <div class="foot">資料來源：富途 CLI 唯讀資料，全部以固定公式計算，不使用 AI。自由現金流 = 經營現金流 + 投資項目收到股息 − 固定及無形資產開支，未必已扣利息及租賃付款，覆蓋倍數可能偏樂觀。各公司財政年度不同，請留意每張卡的期別。「資料缺失」代表資料源沒有提供，不是零。</div>
 </div>
 <script>
-var STATE={filter:"all",fund:null,names:{},order:[]};
+var STATE={filter:"all",view:"cards",sort:{key:"level",dir:-1},fund:null,names:{},order:[]};
 function esc(v){if(v===null||v===undefined)return "";return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function ok(v){return v!==null&&v!==undefined&&v!==""&&!Number.isNaN(Number(v));}
 function money(v,cur){if(!ok(v))return "資料缺失";var n=Number(v);var a=Math.abs(n);var c=cur==="USD"?"億美元":"億";if(a>=1e8)return (n/1e8).toFixed(1)+c;if(a>=1e4)return (n/1e4).toFixed(0)+"萬";return n.toFixed(0);}
@@ -81,7 +106,7 @@ function renderCard(code,s){
   var lv=levelOf(s);
   var badge={ok:["b-ok","正常"],warn:["b-warn","注意"],bad:["b-bad","資料異常"],na:["b-na","資料缺失"]}[lv];
   var per="期別資料缺失";
-  if(fi.periods){var seen=[];Object.keys(fi.periods).forEach(function(k){var p=fi.periods[k];var t="FY"+esc(p.fiscal_year)+" "+esc(p.currency||"");if(seen.indexOf(t)<0)seen.push(t);});per=seen.join(" / ");}
+  if(fi.periods){var seen=[];Object.keys(fi.periods).forEach(function(k){if(k==="4")return;var p=fi.periods[k];var t="FY"+esc(p.fiscal_year)+" "+esc(p.currency||"");if(seen.indexOf(t)<0)seen.push(t);});per=seen.join(" / ");}
   var cur=(fi.currencies&&fi.currencies.length===1)?fi.currencies[0]:"HKD";
   var pills=al.map(function(a){return '<span class="pill warn"><strong>'+esc(a.label)+'</strong>：'+esc(a.detail)+'</span>';}).join("");
   if(fi.status==="invalid")pills+='<span class="pill bad">財報內容錯配，現金流相關數字不採用</span>';
@@ -101,6 +126,15 @@ function renderCard(code,s){
     if(ok(dt.change_pct))trend+="（最新 "+(dt.change_pct>0?"+":"")+Number(dt.change_pct).toFixed(1)+"%）";
     
   } else if(dt.reason){trend="資料缺失："+esc(dt.reason);}
+  function posBox(title,pct,lo,hi,suffix,hint){
+    if(!ok(pct))return '<div class="pos"><div class="pl"><span>'+title+'</span><b>資料不足</b></div><div class="track"></div><div class="pz"><span>&nbsp;</span><span>&nbsp;</span></div></div>';
+    var p=Math.max(0,Math.min(100,Number(pct)));
+    return '<div class="pos"><div class="pl"><span>'+title+'</span><b>'+p.toFixed(0)+'%</b></div><div class="track"><div class="mk" style="left:'+p+'%"></div></div><div class="pz"><span>'+(ok(lo)?Number(lo).toFixed(2)+suffix:"")+'</span><span>'+hint+'</span><span>'+(ok(hi)?Number(hi).toFixed(2)+suffix:"")+'</span></div></div>';
+  }
+  var ps=s.position||{};
+  var bandP=ok(ps.price_percentile)?(ps.price_percentile<=20?"偏低區":ps.price_percentile>=80?"偏高區":"中間"):"";
+  var bandY=ok(ps.yield_percentile)?(ps.yield_percentile<=20?"偏低區":ps.yield_percentile>=80?"偏高區":"中間"):"";
+  var posHtml='<div class="pos2">'+posBox("股價位置（近"+(ps.bars||"?")+"日）",ps.price_percentile,ps.price_min,ps.price_max,"",bandP)+posBox("息率位置（近"+(ps.yield_days||"?")+"日）",ps.yield_percentile,ps.yield_min,ps.yield_max,"%",bandY)+'</div>';
   var more='<details><summary>更多數據（歷年派息、缺失項目）</summary>';
   if(ok(dt.ttm_now)||ok(dt.ttm_prev))more+='<div class="note">近12個月每股派息 '+(ok(dt.ttm_now)?Number(dt.ttm_now).toFixed(3):'資料缺失')+'　前12個月 '+(ok(dt.ttm_prev)?Number(dt.ttm_prev).toFixed(3):'資料缺失')+'</div>';
   more+='<div class="note">按財年每股派息：'+trend+'</div>';
@@ -115,13 +149,13 @@ function renderCard(code,s){
     +cell("現價",sn.last_price,"",3,sn.data_date||"")
     +cell("股息率 TTM",sn.dividend_yield_ttm,"%",2,ok(sn.dividend_ttm)?("每股 "+Number(sn.dividend_ttm).toFixed(3)):"")
     +cell("PB",sn.pb,"",3,ok(sn.nav_per_share)?("淨資產 "+Number(sn.nav_per_share).toFixed(2)):"")
-    +(ok(sn.pe_ttm)&&Number(sn.pe_ttm)<0?'<div class="box"><div class="lb">PE TTM</div><div class="vl neg">虧損</div><div class="sb">每股盈利為負</div></div>':cell("PE TTM",sn.pe_ttm,"",2,""))
+    +(sn.is_trust?cell("每單位淨值",sn.nav_per_share,"",2,"基金／信託不適用 PE"):ok(sn.pe_ttm)&&Number(sn.pe_ttm)<0?'<div class="box"><div class="lb">PE TTM</div><div class="vl neg">虧損</div><div class="sb">每股盈利為負</div></div>':cell("PE TTM",sn.pe_ttm,"",2,""))
     +cell("派息比率",payout,"%",1,"")
     +cell(navLabel,navTxt,"%",1,navSub)
     +(fi.is_bank?cell("減值／減值前利潤",fi.impairment_ratio_pct,"%",1,"銀行壞賬壓力"):cell("自由現金流覆蓋",fi.fcf_coverage,"x",2,covSub,covCls))
     +cell("總負債／總資產",fi.debt_to_assets_pct,"%",1,"")
     +cell("近12月派息變化",dt.change_pct,"%",1,"較前12月",ok(dt.change_pct)?(Number(dt.change_pct)<0?"neg":"pos"):"")
-    +'</div>'+more+'</article>';
+    +'</div>'+posHtml+more+'</article>';
 }
 function renderChips(){
   var stocks=(STATE.fund&&STATE.fund.stocks)||{};
@@ -132,9 +166,101 @@ function renderChips(){
   el.innerHTML='<button class="chip '+(STATE.filter==="all"?"active":"")+'" data-f="all">全部 ('+n.all+')</button>'
     +'<button class="chip '+(STATE.filter==="warn"?"active":"")+'" data-f="warn">有警示 ('+n.warn+')</button>'
     +'<button class="chip '+(STATE.filter==="na"?"active":"")+'" data-f="na">資料缺失 ('+n.na+')</button>'
+    +'<button class="chip '+(STATE.view==="cards"?"active":"")+'" data-v="cards">卡片</button>'
+    +'<button class="chip '+(STATE.view==="table"?"active":"")+'" data-v="table">總覽表</button>'
     +'<a class="chip" href="./index.html">← 返回每日風險表</a>';
+  var vb=el.querySelectorAll("button[data-v]");
+  for(var k=0;k<vb.length;k++){vb[k].addEventListener("click",function(e){STATE.view=e.currentTarget.getAttribute("data-v");renderAll();});}
   var btns=el.querySelectorAll("button[data-f]");
   for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(e){STATE.filter=e.currentTarget.getAttribute("data-f");renderAll();});}
+}
+
+function colCount(){var w=window.innerWidth;return w>=1500?4:w>=1100?3:w>=700?2:1;}
+function masonry(){
+  var list=document.getElementById("list");
+  var cards=[].slice.call(list.querySelectorAll("article.card"));
+  var n=colCount();
+  if(n<2||cards.length<2){list.className="grid single";return;}
+  list.className="grid";
+  var cols=[];
+  for(var i=0;i<n;i++){var c=document.createElement("div");c.className="col";list.appendChild(c);cols.push(c);}
+  cards.forEach(function(x){cols[0].appendChild(x);});
+  var hs=cards.map(function(x){return x.offsetHeight;});
+  cards.forEach(function(x){cols[0].removeChild(x);});
+  var tot=[];for(var t=0;t<n;t++)tot.push(0);
+  cards.forEach(function(x,idx){var k=tot.indexOf(Math.min.apply(null,tot));cols[k].appendChild(x);tot[k]+=hs[idx]+12;});
+}
+var LV={ok:0,na:1,warn:2,bad:3};
+var COLS=[
+ {k:"name",l:"股票",v:function(c,s){return STATE.names[c]||(s.snapshot||{}).name||c;},f:function(v,c){return '<strong>'+esc(v)+'</strong> <span style="color:var(--muted)">'+esc(c.replace("HK.",""))+'</span>';},txt:1},
+ {k:"level",l:"狀態",v:function(c,s){return LV[levelOf(s)];},f:function(v,c,s){var a=(s.alerts||[]).length;return a?('注意 '+a):(levelOf(s)==="bad"?"資料異常":(levelOf(s)==="na"?"缺失":"正常"));}},
+ {k:"price",l:"現價",v:function(c,s){return (s.snapshot||{}).last_price;},d:2},
+ {k:"yield",l:"股息率%",v:function(c,s){return (s.snapshot||{}).dividend_yield_ttm;},d:2},
+ {k:"dchg",l:"12月派息變化%",v:function(c,s){return (s.dividend_trend||{}).change_pct;},d:1,sgn:1},
+ {k:"pb",l:"PB",v:function(c,s){return (s.snapshot||{}).pb;},d:3},
+ {k:"pe",l:"PE",v:function(c,s){var sn=s.snapshot||{};return sn.is_trust?null:sn.pe_ttm;},d:1},
+ {k:"navd",l:"對淨資產%",v:function(c,s){return (s.snapshot||{}).nav_discount_pct;},d:1,sgn:1},
+ {k:"payout",l:"派息比率%",v:function(c,s){var fi=s.financials||{},sn=s.snapshot||{};return ok(fi.payout_ratio_pct)?fi.payout_ratio_pct:sn.payout_ratio_pct;},d:1},
+ {k:"cov",l:"現金流覆蓋x",v:function(c,s){var fi=s.financials||{};return fi.is_bank?null:fi.fcf_coverage;},d:2,lt1:1},
+ {k:"imp",l:"減值比%（銀行）",v:function(c,s){return (s.financials||{}).impairment_ratio_pct;},d:1},
+ {k:"dta",l:"負債/資產%",v:function(c,s){return (s.financials||{}).debt_to_assets_pct;},d:1},
+ {k:"pp",l:"股價位置%",v:function(c,s){return (s.position||{}).price_percentile;},d:0},
+ {k:"yp",l:"息率位置%",v:function(c,s){return (s.position||{}).yield_percentile;},d:0}
+];
+function renderTable(codes,stocks){
+  var sk=STATE.sort;
+  var rows=codes.map(function(c){var s=stocks[c];var o={c:c,s:s,lv:levelOf(s),vals:{}};COLS.forEach(function(col){o.vals[col.k]=col.v(c,s);});return o;});
+  rows.sort(function(a,b){
+    var x=a.vals[sk.key],y=b.vals[sk.key];
+    var xn=!ok(x)&&typeof x!=="string",yn=!ok(y)&&typeof y!=="string";
+    if(xn&&yn)return 0;if(xn)return 1;if(yn)return -1;
+    if(typeof x==="string"||typeof y==="string")return String(x).localeCompare(String(y),"zh-Hant")*sk.dir;
+    return (Number(x)-Number(y))*sk.dir;
+  });
+  var th=COLS.map(function(col){return '<th class="'+(sk.key===col.k?"on":"")+'" data-k="'+col.k+'">'+col.l+(sk.key===col.k?(sk.dir>0?" ▲":" ▼"):"")+'</th>';}).join("");
+  var body=rows.map(function(r){
+    var tds=COLS.map(function(col){
+      var v=r.vals[col.k];
+      if(col.f)return '<td>'+col.f(v,r.c,r.s)+'</td>';
+      if(!ok(v))return '<td class="na">—</td>';
+      var n=Number(v),cls="";
+      if(col.sgn)cls=n<0?"neg":(n>0?"pos":"");
+      if(col.lt1)cls=n<1?"neg":"pos";
+      return '<td class="'+cls+'">'+(col.sgn&&n>0?"+":"")+n.toFixed(col.d)+'</td>';
+    }).join("");
+    return '<tr class="'+r.lv+'">'+tds+'</tr>';
+  }).join("");
+  var list=document.getElementById("list");
+  list.className="grid single";
+  list.innerHTML='<div class="tbl-wrap"><table class="tbl"><thead><tr>'+th+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+  var ths=list.querySelectorAll("th[data-k]");
+  for(var i=0;i<ths.length;i++){ths[i].addEventListener("click",function(e){var k=e.currentTarget.getAttribute("data-k");STATE.sort=(STATE.sort.key===k)?{key:k,dir:-STATE.sort.dir}:{key:k,dir:(k==="name"?1:-1)};renderAll();});}
+}
+function renderHealth(stocks){
+  var el=document.getElementById("health");
+  var run=STATE.fund&&STATE.fund.run;
+  if(!run){el.innerHTML='<div class="health"><h2>資料健康</h2><div class="per">這份資料未包含運行資訊，下次更新後會顯示。</div></div>';return;}
+  var n=run.n_stocks||0;
+  function box(label,val,state){return '<div class="hbox"><div class="lb"><span class="dot '+state+'"></span>'+label+'</div><div class="vl">'+val+'</div></div>';}
+  var st=function(a,b){return a>=b?"g":(a>=b*0.7?"a":"r");};
+  var oldest=null;
+  Object.keys(stocks).forEach(function(c){var fa=(stocks[c].financials||{}).fetched_at;if(fa){var d=new Date(fa);if(!isNaN(d)&&(oldest===null||d<oldest))oldest=d;}});
+  var fdays=oldest?Math.floor((Date.now()-oldest.getTime())/86400000):null;
+  var errs=(run.errors||[]);
+  var html='<div class="health"><h2>資料健康</h2><div class="hgrid">'
+   +box("本次更新用時",(run.duration_sec!==undefined?run.duration_sec+" 秒":"—"),"g")
+   +box("股價快照",run.n_snapshot_ok+" / "+n,st(run.n_snapshot_ok,n))
+   +box("財報（含沿用 "+(run.n_financials_cached||0)+"）",run.n_financials_ok+" / "+n,st(run.n_financials_ok,n-1))
+   +box("派息紀錄",run.n_dividends_ok+" / "+n,st(run.n_dividends_ok,n-1))
+   +box("位置條資料",run.n_position_ok+" / "+n,st(run.n_position_ok,n))
+   +box("最舊財報讀取",fdays===null?"—":fdays+" 日前",fdays===null?"a":(fdays<=7?"g":"a"))
+   +box("限速等待",(run.rate_limit_waits||0)+" 次",(run.rate_limit_waits||0)===0?"g":"a")
+   +box("已累積歷史",(run.history_days||0)+" 日","g")
+   +box("錯誤項目",(run.n_errors||0)+" 項",(run.n_errors||0)===0?"g":"a")
+   +'</div>';
+  if(errs.length)html+='<details><summary>查看錯誤（'+errs.length+(run.n_errors>errs.length?"+":"")+'）</summary>'+errs.map(function(e){return '<div class="note">'+esc(e)+'</div>';}).join("")+'</details>';
+  html+='<div class="per" style="margin-top:6px">03415 等基金沒有財報資料屬正常；財報每六日重新讀取一次，股價及派息每日更新。</div></div>';
+  el.innerHTML=html;
 }
 function renderAll(){
   var stocks=(STATE.fund&&STATE.fund.stocks)||{};
@@ -158,8 +284,11 @@ function renderAll(){
     if(STATE.filter==="na")return lv==="na"||lv==="bad";
     return true;
   });
-  document.getElementById("list").innerHTML=shown.length?shown.map(function(c){return renderCard(c,stocks[c]);}).join(""):'<div class="card"><div class="per">目前篩選下沒有符合的股票。</div></div>';
+  if(!shown.length){var l0=document.getElementById("list");l0.className="grid single";l0.innerHTML='<div class="card"><div class="per">目前篩選下沒有符合的股票。</div></div>';}
+  else if(STATE.view==="table"){renderTable(shown,stocks);}
+  else{var l1=document.getElementById("list");l1.className="grid single";l1.innerHTML=shown.map(function(c){return renderCard(c,stocks[c]);}).join("");masonry();}
   renderChips();
+  renderHealth(stocks);
 }
 async function init(){
   try{
@@ -176,6 +305,8 @@ async function init(){
     document.getElementById("upd").textContent="資料缺失";
   }
 }
+var _rt=null,_cc=colCount();
+window.addEventListener("resize",function(){clearTimeout(_rt);_rt=setTimeout(function(){var n=colCount();if(n!==_cc){_cc=n;if(STATE.fund)renderAll();}},200);});
 init();
 </script>
 </body>
