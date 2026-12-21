@@ -19,7 +19,7 @@ body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:-a
 .grid.single{display:block}
 .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
 .pos2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.pos{background:var(--inner);border:1px solid var(--border);border-radius:9px;padding:6px 8px;min-width:0}
+.pbox{background:var(--inner);border:1px solid var(--border);border-radius:9px;padding:6px 8px;min-width:0}
 .pl{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)}
 .pl b{color:var(--text);font-variant-numeric:tabular-nums}
 .track{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(148,163,184,.25),rgba(148,163,184,.12));margin:6px 0 3px}
@@ -127,9 +127,9 @@ function renderCard(code,s){
     
   } else if(dt.reason){trend="資料缺失："+esc(dt.reason);}
   function posBox(title,pct,lo,hi,suffix,hint){
-    if(!ok(pct))return '<div class="pos"><div class="pl"><span>'+title+'</span><b>資料不足</b></div><div class="track"></div><div class="pz"><span>&nbsp;</span><span>&nbsp;</span></div></div>';
+    if(!ok(pct))return '<div class="pbox"><div class="pl"><span>'+title+'</span><b>資料不足</b></div><div class="track"></div><div class="pz"><span>&nbsp;</span><span>&nbsp;</span></div></div>';
     var p=Math.max(0,Math.min(100,Number(pct)));
-    return '<div class="pos"><div class="pl"><span>'+title+'</span><b>'+p.toFixed(0)+'%</b></div><div class="track"><div class="mk" style="left:'+p+'%"></div></div><div class="pz"><span>'+(ok(lo)?Number(lo).toFixed(2)+suffix:"")+'</span><span>'+hint+'</span><span>'+(ok(hi)?Number(hi).toFixed(2)+suffix:"")+'</span></div></div>';
+    return '<div class="pbox"><div class="pl"><span>'+title+'</span><b>'+p.toFixed(0)+'%</b></div><div class="track"><div class="mk" style="left:'+p+'%"></div></div><div class="pz"><span>'+(ok(lo)?Number(lo).toFixed(2)+suffix:"")+'</span><span>'+hint+'</span><span>'+(ok(hi)?Number(hi).toFixed(2)+suffix:"")+'</span></div></div>';
   }
   var ps=s.position||{};
   var bandP=ok(ps.price_percentile)?(ps.price_percentile<=20?"偏低區":ps.price_percentile>=80?"偏高區":"中間"):"";
@@ -196,7 +196,7 @@ var COLS=[
  {k:"level",l:"狀態",v:function(c,s){return LV[levelOf(s)];},f:function(v,c,s){var a=(s.alerts||[]).length;return a?('注意 '+a):(levelOf(s)==="bad"?"資料異常":(levelOf(s)==="na"?"缺失":"正常"));}},
  {k:"price",l:"現價",v:function(c,s){return (s.snapshot||{}).last_price;},d:2},
  {k:"yield",l:"股息率%",v:function(c,s){return (s.snapshot||{}).dividend_yield_ttm;},d:2},
- {k:"dchg",l:"12月派息變化%",v:function(c,s){return (s.dividend_trend||{}).change_pct;},d:1,sgn:1},
+ {k:"dchg",l:"近12月派息變化%",v:function(c,s){return (s.dividend_trend||{}).change_pct;},d:1,sgn:1},
  {k:"pb",l:"PB",v:function(c,s){return (s.snapshot||{}).pb;},d:3},
  {k:"pe",l:"PE",v:function(c,s){var sn=s.snapshot||{};return sn.is_trust?null:sn.pe_ttm;},d:1},
  {k:"navd",l:"對淨資產%",v:function(c,s){return (s.snapshot||{}).nav_discount_pct;},d:1,sgn:1},
