@@ -1,18 +1,16 @@
 {
-  "updated_at_hkt": "2026-12-21 23:13:39",
+  "updated_at_hkt": "2026-12-21 23:40:04",
   "run": {
-    "duration_sec": 123,
+    "duration_sec": 70,
     "n_stocks": 11,
     "n_snapshot_ok": 11,
     "n_financials_ok": 10,
-    "n_financials_cached": 0,
+    "n_financials_cached": 11,
     "n_dividends_ok": 10,
     "n_position_ok": 11,
-    "rate_limit_waits": 0,
-    "errors": [
-      "HK.03415 財報 type1 失敗：Error: quote.financials_statements: [NO_DATA] no data for given input"
-    ],
-    "n_errors": 1,
+    "rate_limit_waits": 1,
+    "errors": [],
+    "n_errors": 0,
     "history_days": 1
   },
   "stocks": {
