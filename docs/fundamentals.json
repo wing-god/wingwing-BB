@@ -1,0 +1,596 @@
+{
+  "updated_at_hkt": "2026-12-21 20:46:13",
+  "stocks": {
+    "HK.00006": {
+      "status": "ok",
+      "reason": null,
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 61.75,
+        "dividend_yield_ttm": 4.57,
+        "dividend_ttm": 2.82,
+        "payout_ratio_pct": 96.38,
+        "pb": 1.276,
+        "pe_ttm": 7.35,
+        "nav_per_share": 48.393,
+        "nav_discount_pct": 27.6,
+        "is_trust": false,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "2": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "3": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "4": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": false,
+        "currencies": [
+          "HKD"
+        ],
+        "debt_to_assets_pct": 7.73,
+        "operating_cash_flow": 884000000.0,
+        "free_cash_flow": 883000000.0,
+        "dividends_paid": 6010000000.0,
+        "fcf_coverage": 0.15,
+        "payout_ratio_pct": 96.38,
+        "missing": [],
+        "data_invalid": false
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": [
+        {
+          "level": "medium",
+          "label": "派息現金覆蓋不足",
+          "detail": "自由現金流／已付股息 0.15x（門檻 1.0x）"
+        }
+      ]
+    },
+    "HK.06823": {
+      "status": "ok",
+      "reason": null,
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 11.91,
+        "dividend_yield_ttm": 6.95,
+        "dividend_ttm": 0.828,
+        "payout_ratio_pct": 118.79,
+        "pb": 2.548,
+        "pe_ttm": 16.82,
+        "nav_per_share": 4.674,
+        "nav_discount_pct": 154.81,
+        "is_trust": false,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "2": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "3": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "4": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": false,
+        "currencies": [
+          "HKD"
+        ],
+        "debt_to_assets_pct": 68.31,
+        "operating_cash_flow": 11628000000.0,
+        "free_cash_flow": 6094000000.0,
+        "dividends_paid": 6291000000.0,
+        "fcf_coverage": 0.97,
+        "payout_ratio_pct": 117.27,
+        "missing": [],
+        "data_invalid": false
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": [
+        {
+          "level": "medium",
+          "label": "派息現金覆蓋不足",
+          "detail": "自由現金流／已付股息 0.97x（門檻 1.0x）"
+        }
+      ]
+    },
+    "HK.02638": {
+      "status": "ok",
+      "reason": null,
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 6.195,
+        "dividend_yield_ttm": 5.17,
+        "dividend_ttm": 0.32,
+        "payout_ratio_pct": 89.89,
+        "pb": 1.114,
+        "pe_ttm": 17.35,
+        "nav_per_share": 5.56,
+        "nav_discount_pct": 11.42,
+        "is_trust": false,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "2": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "3": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "4": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": false,
+        "currencies": [
+          "HKD"
+        ],
+        "debt_to_assets_pct": 58.37,
+        "operating_cash_flow": 7292000000.0,
+        "free_cash_flow": 3549000000.0,
+        "dividends_paid": 2830000000.0,
+        "fcf_coverage": 1.25,
+        "payout_ratio_pct": 89.87,
+        "missing": [],
+        "data_invalid": false
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": []
+    },
+    "HK.00288": {
+      "status": "ok",
+      "reason": null,
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 6.515,
+        "dividend_yield_ttm": 9.36,
+        "dividend_ttm": 0.61,
+        "payout_ratio_pct": 64.21,
+        "pb": 0.97,
+        "pe_ttm": 8.64,
+        "nav_per_share": 6.712,
+        "nav_discount_pct": -2.94,
+        "is_trust": false,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "USD"
+          },
+          "2": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "USD"
+          },
+          "3": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "USD"
+          },
+          "4": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": true,
+        "currencies": [
+          "HKD",
+          "USD"
+        ],
+        "debt_to_assets_pct": 41.56,
+        "operating_cash_flow": 2526000000.0,
+        "free_cash_flow": 1915000000.0,
+        "dividends_paid": 2047000000.0,
+        "fcf_coverage": 0.94,
+        "payout_ratio_pct": 116.44,
+        "missing": [],
+        "data_invalid": false
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": [
+        {
+          "level": "medium",
+          "label": "派息現金覆蓋不足",
+          "detail": "自由現金流／已付股息 0.94x（門檻 1.0x）"
+        }
+      ]
+    },
+    "HK.00315": {
+      "status": "ok",
+      "reason": null,
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 4.565,
+        "dividend_yield_ttm": 7.01,
+        "dividend_ttm": 0.32,
+        "payout_ratio_pct": 67.09,
+        "pb": 0.917,
+        "pe_ttm": 9.57,
+        "nav_per_share": 4.976,
+        "nav_discount_pct": -8.26,
+        "is_trust": false,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "2": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "3": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "4": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": false,
+        "currencies": [
+          "HKD"
+        ],
+        "debt_to_assets_pct": 51.6,
+        "operating_cash_flow": 2229462000.0,
+        "free_cash_flow": 1673710000.0,
+        "dividends_paid": 352305000.0,
+        "fcf_coverage": 4.75,
+        "payout_ratio_pct": 67.14,
+        "missing": [],
+        "data_invalid": false
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": []
+    },
+    "HK.00384": {
+      "status": "ok",
+      "reason": null,
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 5.15,
+        "dividend_yield_ttm": 6.8,
+        "dividend_ttm": 0.35,
+        "payout_ratio_pct": 70.14,
+        "pb": 0.474,
+        "pe_ttm": 10.28,
+        "nav_per_share": 10.854,
+        "nav_discount_pct": -52.55,
+        "is_trust": false,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "2": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "3": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "4": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": false,
+        "currencies": [
+          "HKD"
+        ],
+        "debt_to_assets_pct": 58.93,
+        "operating_cash_flow": 7017584000.0,
+        "free_cash_flow": 2541302000.0,
+        "dividends_paid": 3292274000.0,
+        "fcf_coverage": 0.77,
+        "payout_ratio_pct": 70.13,
+        "missing": [],
+        "data_invalid": false
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": [
+        {
+          "level": "medium",
+          "label": "派息現金覆蓋不足",
+          "detail": "自由現金流／已付股息 0.77x（門檻 1.0x）"
+        }
+      ]
+    },
+    "HK.00823": {
+      "status": "ok",
+      "reason": null,
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 38.8,
+        "dividend_yield_ttm": 6.55,
+        "dividend_ttm": 2.547,
+        "payout_ratio_pct": null,
+        "pb": 0.68,
+        "pe_ttm": -20.12,
+        "nav_per_share": 57.05,
+        "nav_discount_pct": -31.99,
+        "is_trust": true,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "2": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "3": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "4": {
+            "fiscal_year": 2026,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": false,
+        "currencies": [
+          "HKD"
+        ],
+        "debt_to_assets_pct": 31.88,
+        "operating_cash_flow": 8461000000.0,
+        "free_cash_flow": 8422000000.0,
+        "dividends_paid": null,
+        "fcf_coverage": null,
+        "payout_ratio_pct": null,
+        "missing": [
+          "派息現金覆蓋",
+          "派息比率"
+        ],
+        "data_invalid": false
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": []
+    },
+    "HK.00778": {
+      "status": "ok",
+      "reason": null,
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 4.335,
+        "dividend_yield_ttm": 8.05,
+        "dividend_ttm": 0.342,
+        "payout_ratio_pct": null,
+        "pb": 0.355,
+        "pe_ttm": -103.21,
+        "nav_per_share": 12.181,
+        "nav_discount_pct": -64.41,
+        "is_trust": true,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "2": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": false,
+        "currencies": [
+          "HKD"
+        ],
+        "debt_to_assets_pct": 31.58,
+        "operating_cash_flow": null,
+        "free_cash_flow": null,
+        "dividends_paid": null,
+        "fcf_coverage": null,
+        "payout_ratio_pct": null,
+        "missing": [
+          "自由現金流",
+          "派息現金覆蓋",
+          "派息比率"
+        ],
+        "data_invalid": false
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": []
+    },
+    "HK.00005": {
+      "status": "ok",
+      "reason": "財報查詢失敗",
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 119.6,
+        "dividend_yield_ttm": 4.93,
+        "dividend_ttm": 5.896,
+        "payout_ratio_pct": 61.42,
+        "pb": 1.331,
+        "pe_ttm": 9.86,
+        "nav_per_share": 89.845,
+        "nav_discount_pct": 33.12,
+        "is_trust": false,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "missing",
+        "reason": "財報查詢失敗"
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": []
+    },
+    "HK.02356": {
+      "status": "ok",
+      "reason": "財報查詢失敗",
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 13.15,
+        "dividend_yield_ttm": 6.39,
+        "dividend_ttm": 0.84,
+        "payout_ratio_pct": 47.7,
+        "pb": 0.509,
+        "pe_ttm": 6.9,
+        "nav_per_share": 25.809,
+        "nav_discount_pct": -49.05,
+        "is_trust": false,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "missing",
+        "reason": "財報查詢失敗"
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": []
+    },
+    "HK.03415": {
+      "status": "ok",
+      "reason": "財報查詢失敗",
+      "snapshot": {
+        "status": "ok",
+        "reason": null,
+        "last_price": 73.56,
+        "dividend_yield_ttm": 17.77,
+        "dividend_ttm": null,
+        "payout_ratio_pct": null,
+        "pb": 0.998,
+        "pe_ttm": null,
+        "nav_per_share": 73.661,
+        "nav_discount_pct": -0.14,
+        "is_trust": true,
+        "data_date": "2026-12-21"
+      },
+      "financials": {
+        "status": "missing",
+        "reason": "財報查詢失敗"
+      },
+      "dividend_trend": {
+        "status": "missing",
+        "reason": "無派息紀錄"
+      },
+      "alerts": []
+    }
+  }
+}
