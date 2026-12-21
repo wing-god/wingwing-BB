@@ -5,30 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>港股基本面</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--inner:#0f172a;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--red:#f87171;--amber:#fbbf24;--green:#34d399;--blue:#60a5fa}
+:root{--bg:#0f172a;--card:#1e293b;--inner:#0f172a;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--red:#f87171;--red-bg:rgba(239,68,68,.14);--red-bd:rgba(239,68,68,.45);--amber:#fbbf24;--amber-bg:rgba(245,158,11,.14);--amber-bd:rgba(245,158,11,.45);--green:#34d399;--green-bg:rgba(16,185,129,.12);--green-bd:rgba(16,185,129,.35);--blue:#60a5fa;--blue-bg:rgba(59,130,246,.12)}
 *{box-sizing:border-box}
-body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.45}
-.wrap{max-width:600px;margin:0 auto}
-.top{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto}
+.top{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:12px}
 .top h1{font-size:1.2rem;margin:0}
-.top .sub{font-size:.8rem;color:var(--muted);margin-top:6px}
-.top a{color:var(--blue);font-size:.85rem;text-decoration:none}
-.card{background:var(--card);border:1px solid var(--border);border-left-width:5px;border-left-color:var(--green);border-radius:14px;padding:14px;margin-bottom:12px}
+.sub{font-size:.8rem;color:var(--muted);margin-top:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--inner);color:var(--text);cursor:pointer;text-decoration:none;font-family:inherit}
+.chip.active{border-color:var(--blue);background:var(--blue-bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px;align-items:start}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-left-width:5px;border-left-color:var(--green);border-radius:14px;padding:12px}
 .card.warn{border-left-color:var(--amber)}
 .card.bad{border-left-color:var(--red)}
-.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
-.nm{font-size:1.05rem;font-weight:700}
-.cd{font-size:.82rem;color:var(--muted);margin-left:6px}
-.per{font-size:.74rem;color:var(--muted)}
-.alert{font-size:.82rem;padding:6px 10px;border-radius:8px;margin-bottom:6px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);color:#fde68a}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
-.box{background:var(--inner);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
-.lb{font-size:.74rem;color:var(--muted)}
-.vl{font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
-.vl.na{color:var(--muted);font-weight:400;font-size:.85rem}
-.note{font-size:.8rem;padding:7px 10px;border-radius:8px;background:var(--inner);border:1px solid var(--border);margin-top:6px}
-.miss{font-size:.8rem;color:var(--amber);background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);border-radius:8px;padding:7px 10px;margin-top:6px}
-.foot{font-size:.76rem;color:var(--muted);padding:10px 4px}
+.card.na{border-left-color:var(--muted)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.nm{font-size:1.02rem;font-weight:700}
+.cd{font-size:.8rem;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums}
+.per{font-size:.72rem;color:var(--muted);margin-top:2px}
+.badge{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid}
+.b-ok{background:var(--green-bg);color:var(--green);border-color:var(--green-bd)}
+.b-warn{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)}
+.b-bad{background:var(--red-bg);color:var(--red);border-color:var(--red-bd)}
+.b-na{background:var(--inner);color:var(--muted);border-color:var(--border)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pill{font-size:.75rem;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--blue-bg);color:#bfdbfe}
+.pill.warn{background:var(--amber-bg);border-color:var(--amber-bd);color:#fde68a}
+.pill.bad{background:var(--red-bg);border-color:var(--red-bd);color:#fecaca}
+.m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.box{background:var(--inner);border:1px solid var(--border);border-radius:9px;padding:6px 8px;min-width:0}
+.lb{font-size:.68rem;color:var(--muted)}
+.vl{font-size:.92rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap}
+.vl.na{color:var(--muted);font-weight:400;font-size:.8rem}
+.sb{font-size:.62rem;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pos{color:var(--green)}.neg{color:var(--red)}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:.78rem;color:var(--blue)}
+.note{font-size:.78rem;padding:6px 9px;border-radius:8px;background:var(--inner);border:1px solid var(--border);margin-top:6px}
+.miss{font-size:.76rem;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:8px;padding:5px 9px;margin-top:6px}
+.foot{font-size:.74rem;color:var(--muted);padding:12px 4px}
 </style>
 </head>
 <body>
@@ -36,67 +53,110 @@ body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:-a
   <div class="top">
     <h1>港股基本面</h1>
     <div class="sub" id="upd">載入中...</div>
-    <div style="margin-top:8px"><a href="./index.html">← 返回每日風險表</a></div>
+    <div class="chips" id="chips"></div>
   </div>
-  <div id="list"></div>
-  <div class="foot">資料來源：富途 CLI 唯讀資料，全部以固定公式計算。自由現金流 = 經營現金流 − 固定資產及無形資產開支，未必已扣利息及租賃付款，覆蓋倍數可能偏樂觀。各公司財政年度不同，請留意每張卡的期別。「資料缺失」代表資料源沒有提供，不是零。</div>
+  <div id="list" class="grid"></div>
+  <div class="foot">資料來源：富途 CLI 唯讀資料，全部以固定公式計算，不使用 AI。自由現金流 = 經營現金流 + 投資項目收到股息 − 固定及無形資產開支，未必已扣利息及租賃付款，覆蓋倍數可能偏樂觀。各公司財政年度不同，請留意每張卡的期別。「資料缺失」代表資料源沒有提供，不是零。</div>
 </div>
 <script>
+var STATE={filter:"all",fund:null,names:{},order:[]};
 function esc(v){if(v===null||v===undefined)return "";return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
-function ok(v){return v!==null&&v!==undefined&&!Number.isNaN(Number(v));}
-function cell(label,v,suffix,digits){
-  if(!ok(v))return '<div class="box"><div class="lb">'+label+'</div><div class="vl na">資料缺失</div></div>';
-  return '<div class="box"><div class="lb">'+label+'</div><div class="vl">'+Number(v).toFixed(digits===undefined?2:digits)+(suffix||"")+'</div></div>';
+function ok(v){return v!==null&&v!==undefined&&v!==""&&!Number.isNaN(Number(v));}
+function money(v,cur){if(!ok(v))return "資料缺失";var n=Number(v);var a=Math.abs(n);var c=cur==="USD"?"億美元":"億";if(a>=1e8)return (n/1e8).toFixed(1)+c;if(a>=1e4)return (n/1e4).toFixed(0)+"萬";return n.toFixed(0);}
+function cell(label,v,suffix,digits,sub,cls){
+  if(!ok(v))return '<div class="box"><div class="lb">'+label+'</div><div class="vl na">資料缺失</div>'+(sub?'<div class="sb">&nbsp;</div>':'')+'</div>';
+  return '<div class="box"><div class="lb">'+label+'</div><div class="vl '+(cls||"")+'">'+Number(v).toFixed(digits===undefined?2:digits)+(suffix||"")+'</div>'+(sub?'<div class="sb">'+esc(sub)+'</div>':'')+'</div>';
 }
-function render(fund,names){
-  var stocks=(fund&&fund.stocks)||{};
+function levelOf(s){
+  var fi=s.financials||{};
+  if(fi.status==="invalid")return "bad";
+  if((s.alerts||[]).length)return "warn";
+  if(s.status&&s.status!=="ok")return "na";
+  return "ok";
+}
+function renderCard(code,s){
+  var sn=s.snapshot||{},fi=s.financials||{},dt=s.dividend_trend||{},al=s.alerts||[];
+  var lv=levelOf(s);
+  var badge={ok:["b-ok","正常"],warn:["b-warn","注意"],bad:["b-bad","資料異常"],na:["b-na","資料缺失"]}[lv];
+  var per="期別資料缺失";
+  if(fi.periods){var seen=[];Object.keys(fi.periods).forEach(function(k){var p=fi.periods[k];var t="FY"+esc(p.fiscal_year)+" "+esc(p.currency||"");if(seen.indexOf(t)<0)seen.push(t);});per=seen.join(" / ");}
+  var cur=(fi.currencies&&fi.currencies.length===1)?fi.currencies[0]:"HKD";
+  var pills=al.map(function(a){return '<span class="pill warn"><strong>'+esc(a.label)+'</strong>：'+esc(a.detail)+'</span>';}).join("");
+  if(fi.status==="invalid")pills+='<span class="pill bad">財報內容錯配，現金流相關數字不採用</span>';
+  if(fi.mixed_period)pills+='<span class="pill">各報表期別或幣種不一致</span>';
+  if(!pills)pills='<span class="pill">暫無基本面警示</span>';
+  var nav=sn.nav_discount_pct;
+  var navLabel=sn.is_trust?"對資產淨值":"對每股淨資產";
+  var navSub=ok(nav)?(Number(nav)>=0?"溢價":"折讓"):"";
+  var navTxt=ok(nav)?nav:null;
+  var payout=ok(fi.payout_ratio_pct)?fi.payout_ratio_pct:sn.payout_ratio_pct;
+  var covSub=(ok(fi.free_cash_flow)&&ok(fi.dividends_paid))?("FCF "+money(fi.free_cash_flow,cur)+" / 息 "+money(fi.dividends_paid,cur)):"";
+  var covCls=ok(fi.fcf_coverage)?(Number(fi.fcf_coverage)<1?"neg":"pos"):"";
+  var trend="資料缺失";
+  var years=Object.keys(dt.trend||{});
+  if(years.length){
+    trend=years.map(function(y){return esc(y)+"："+Number(dt.trend[y]).toFixed(3);}).join("　");
+    if(ok(dt.change_pct))trend+="（最新 "+(dt.change_pct>0?"+":"")+Number(dt.change_pct).toFixed(1)+"%）";
+    else if(dt.latest_may_be_partial)trend+="（最新財年未派完，未比較）";
+  } else if(dt.reason){trend="資料缺失："+esc(dt.reason);}
+  var more='<details><summary>更多數據（歷年派息、缺失項目）</summary><div class="note">歷年每股派息：'+trend+'</div>';
+  if(fi.missing&&fi.missing.length)more+='<div class="miss">資料源沒有提供：'+esc(fi.missing.join("、"))+'</div>';
+  if(s.status&&s.status!=="ok")more+='<div class="miss">'+esc(s.reason||"資料缺失")+'</div>';
+  more+='</details>';
+  var name=STATE.names[code]||sn.name||code;
+  return '<article class="card '+(lv==="ok"?"":lv)+'" data-level="'+lv+'">'
+    +'<div class="hd"><div><span class="nm">'+esc(name)+'</span><span class="cd">'+esc(code)+'</span><div class="per">'+per+'</div></div><span class="badge '+badge[0]+'">'+badge[1]+'</span></div>'
+    +'<div class="pills">'+pills+'</div>'
+    +'<div class="m">'
+    +cell("現價",sn.last_price,"",3,sn.data_date||"")
+    +cell("股息率 TTM",sn.dividend_yield_ttm,"%",2,ok(sn.dividend_ttm)?("每股 "+Number(sn.dividend_ttm).toFixed(3)):"")
+    +cell("PB",sn.pb,"",3,ok(sn.nav_per_share)?("淨資產 "+Number(sn.nav_per_share).toFixed(2)):"")
+    +cell("PE TTM",sn.pe_ttm,"",2,"")
+    +cell("派息比率",payout,"%",1,"")
+    +cell(navLabel,navTxt,"%",1,navSub)
+    +cell("自由現金流覆蓋",fi.fcf_coverage,"x",2,covSub,covCls)
+    +cell("總負債／總資產",fi.debt_to_assets_pct,"%",1,"")
+    +cell("派息變化",dt.change_pct,"%",1,"按財年",ok(dt.change_pct)?(Number(dt.change_pct)<0?"neg":"pos"):"")
+    +'</div>'+more+'</article>';
+}
+function renderChips(){
+  var stocks=(STATE.fund&&STATE.fund.stocks)||{};
   var codes=Object.keys(stocks);
-  if(!codes.length){document.getElementById("list").innerHTML='<div class="card"><div class="per">暫無基本面資料。</div></div>';return;}
-  document.getElementById("upd").textContent="更新時間（香港時間）："+(fund.updated_at_hkt||"資料缺失");
-  var out=codes.map(function(code){
-    var s=stocks[code]||{},sn=s.snapshot||{},fi=s.financials||{},dt=s.dividend_trend||{},al=s.alerts||[];
-    var cls=al.length?"warn":"";
-    if(fi.status==="invalid")cls="bad";
-    var per="資料缺失";
-    if(fi.periods){per=Object.keys(fi.periods).map(function(k){var p=fi.periods[k];return "FY"+esc(p.fiscal_year)+" "+esc(p.currency||"");}).filter(function(v,i,a){return a.indexOf(v)===i;}).join(" / ");}
-    var mixed=fi.mixed_period?'<div class="miss">各報表期別或幣種不一致，現金流相關數字僅供參考。</div>':"";
-    var alerts=al.map(function(a){return '<div class="alert"><strong>'+esc(a.label)+'</strong>：'+esc(a.detail)+'</div>';}).join("");
-    var trend="資料缺失";
-    var years=Object.keys(dt.trend||{});
-    if(years.length){trend=years.map(function(y){return esc(y)+"："+Number(dt.trend[y]).toFixed(3);}).join("　");
-      if(ok(dt.change_pct))trend+="（最新 "+(dt.change_pct>0?"+":"")+Number(dt.change_pct).toFixed(1)+"%）";}
-    var missing=(fi.missing&&fi.missing.length)?'<div class="miss">資料源沒有提供：'+esc(fi.missing.join("、"))+'</div>':"";
-    var reason="";
-    if(s.status&&s.status!=="ok")reason='<div class="miss">'+esc(s.reason||"資料缺失")+'</div>';
-    if(fi.status==="invalid")reason+='<div class="miss">'+esc(fi.reason||"財報資料異常")+'</div>';
-    var nm=names[code]||(sn.name)||"";
-    return '<article class="card '+cls+'"><div class="hd"><div><span class="nm">'+esc(nm||code)+'</span><span class="cd">'+esc(code)+'</span></div><div class="per">'+per+'</div></div>'
-      +alerts
-      +'<div class="grid">'
-      +cell("股息率 TTM",sn.dividend_yield_ttm,"%")
-      +cell("PB",sn.pb,"",3)
-      +cell(sn.is_trust?"相對資產淨值":"相對每股淨資產",sn.nav_discount_pct,"%")
-      +cell("派息比率",ok(fi.payout_ratio_pct)?fi.payout_ratio_pct:sn.payout_ratio_pct,"%")
-      +cell("自由現金流覆蓋",fi.fcf_coverage,"x")
-      +cell("總負債／總資產",fi.debt_to_assets_pct,"%")
-      +cell("PE TTM",sn.pe_ttm,"")
-      +cell("現價",sn.last_price,"",3)
-      +'</div>'
-      +'<div class="note">歷年每股派息：'+trend+'</div>'
-      +mixed+missing+reason+'</article>';
+  var n={all:codes.length,warn:0,na:0};
+  codes.forEach(function(c){var lv=levelOf(stocks[c]);if(lv==="warn"||lv==="bad")n.warn++;if(lv==="na"||lv==="bad")n.na++;});
+  var el=document.getElementById("chips");
+  el.innerHTML='<button class="chip '+(STATE.filter==="all"?"active":"")+'" data-f="all">全部 ('+n.all+')</button>'
+    +'<button class="chip '+(STATE.filter==="warn"?"active":"")+'" data-f="warn">有警示 ('+n.warn+')</button>'
+    +'<button class="chip '+(STATE.filter==="na"?"active":"")+'" data-f="na">資料缺失 ('+n.na+')</button>'
+    +'<a class="chip" href="./index.html">← 返回每日風險表</a>';
+  var btns=el.querySelectorAll("button[data-f]");
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(e){STATE.filter=e.currentTarget.getAttribute("data-f");renderAll();});}
+}
+function renderAll(){
+  var stocks=(STATE.fund&&STATE.fund.stocks)||{};
+  var codes=STATE.order.filter(function(c){return stocks[c];});
+  Object.keys(stocks).forEach(function(c){if(codes.indexOf(c)<0)codes.push(c);});
+  if(!codes.length){document.getElementById("list").innerHTML='<div class="card na"><div class="per">暫無基本面資料。</div></div>';renderChips();return;}
+  document.getElementById("upd").textContent="更新時間（香港時間）："+((STATE.fund&&STATE.fund.updated_at_hkt)||"資料缺失");
+  var shown=codes.filter(function(c){
+    var lv=levelOf(stocks[c]);
+    if(STATE.filter==="warn")return lv==="warn"||lv==="bad";
+    if(STATE.filter==="na")return lv==="na"||lv==="bad";
+    return true;
   });
-  document.getElementById("list").innerHTML=out.join("");
+  document.getElementById("list").innerHTML=shown.length?shown.map(function(c){return renderCard(c,stocks[c]);}).join(""):'<div class="card"><div class="per">目前篩選下沒有符合的股票。</div></div>';
+  renderChips();
 }
 async function init(){
-  var names={};
   try{
     var r=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){var d=await r.json();(d.stocks||[]).forEach(function(s){if(s&&s.code)names[s.code]=s.name;});}
+    if(r.ok){var d=await r.json();(d.stocks||[]).forEach(function(s){if(s&&s.code){STATE.names[s.code]=s.name;STATE.order.push(s.code);}});}
   }catch(e){}
   try{
     var f=await fetch("./fundamentals.json?t="+Date.now(),{cache:"no-store"});
     if(!f.ok)throw new Error("HTTP "+f.status);
-    render(await f.json(),names);
+    STATE.fund=await f.json();
+    renderAll();
   }catch(e){
     document.getElementById("list").innerHTML='<div class="card bad"><div class="per">無法載入基本面資料：'+esc(e.message)+'</div></div>';
     document.getElementById("upd").textContent="資料缺失";
