@@ -526,6 +526,11 @@
         );
       }
 
+      const sd = staleDays(data);
+      if (sd !== null && sd > 3.5) {
+        parts.push(`<div class="banner banner-warn">風險資料已超過 ${Math.floor(sd)} 日未更新，請檢查每日排程是否有執行。</div>`);
+      }
+
       container.innerHTML = parts.join("");
     }
 
@@ -690,8 +695,7 @@
     function hasMissing(stock) {
       const q = stock.quote || {};
       const k = stock.kline || {};
-      const nb = stock.northbound || {};
-      return q.status !== "ok" || k.status !== "ok" || nb.status !== "ok";
+      return q.status !== "ok" || k.status !== "ok";
     }
 
     function isRisky(s) {
@@ -716,6 +720,27 @@
       try { localStorage.setItem("viewMode", v); } catch (e) { /* ignore */ }
     }
 
+    function nbUnavailable(stock) {
+      const nb = stock.northbound || {};
+      return nb.status !== "ok";
+    }
+
+    function visibleSignals(stock) {
+      return (stock.signals || []).filter((s) => !String(s.label || "").startsWith("北水資料缺失"));
+    }
+
+    function fundAlerts(stock) {
+      const f = window.FUND_DATA && window.FUND_DATA.stocks && window.FUND_DATA.stocks[stock.code];
+      return f && Array.isArray(f.alerts) ? f.alerts : [];
+    }
+
+    function staleDays(data) {
+      const t = String(data.updated_at_hkt || "").replace(" ", "T");
+      const d = new Date(t + "+08:00");
+      if (Number.isNaN(d.getTime())) return null;
+      return (Date.now() - d.getTime()) / 86400000;
+    }
+
     function renderSummary(data) {
       const stocks = data.stocks || [];
       const counts = {
@@ -724,7 +749,9 @@
         near: stocks.filter((s) => (s._near || []).length > 0).length,
         high: stocks.filter((s) => s.risk_level === "high" || s.risk_level === "error").length,
         medium: stocks.filter((s) => s.risk_level === "medium").length,
-        missing: stocks.filter(hasMissing).length
+        missing: stocks.filter(hasMissing).length,
+        nbNA: stocks.filter(nbUnavailable).length,
+        fund: stocks.filter((s) => fundAlerts(s).length > 0).length
       };
       const chip = (f, text) => `<button class="summary-chip ${currentFilter === f ? "active" : ""}" data-filter="${f}">${text}</button>`;
       const bar = document.getElementById("summary-bar");
@@ -736,6 +763,8 @@
         <span class="summary-chip">高風險 ${counts.high}</span>
         <span class="summary-chip">注意 ${counts.medium}</span>
         <span class="summary-chip">資料缺失 ${counts.missing}</span>
+        <span class="summary-chip" title="富途沒有提供這些股票的北水持股資料">北水無資料 ${counts.nbNA}</span>
+        ${window.FUND_DATA ? `<a class="summary-chip" href="./fundamentals.html" style="text-decoration:none;">基本面警示 ${counts.fund}</a>` : ""}
       `;
       const vb = bar.querySelector("button[data-view]");
       if (vb) vb.addEventListener("click", () => {
@@ -762,16 +791,20 @@
       const badges = [`<span class="badge badge-${escapeHtml(level)}">${escapeHtml(RISK_LABELS[level] || "正常")}</span>`];
       if (near.length > 0) badges.push(`<span class="badge badge-near">接近門檻</span>`);
 
-      const sigList = [...(stock.signals || []), ...near];
+      const sigList = [...visibleSignals(stock), ...near];
       const sigChips = sigList.map((s) => `
         <div class="signal-item sig-${escapeHtml(s.level || "info")}"><strong>${escapeHtml(s.label)}</strong>：${escapeHtml(s.detail)}</div>`);
+      fundAlerts(stock).forEach((a) => {
+        sigChips.push(`<a class="signal-item sig-medium" href="./fundamentals.html" style="text-decoration:none;"><strong>基本面：${escapeHtml(a.label)}</strong>：${escapeHtml(a.detail)}</a>`);
+      });
       if (nb.status !== "ok") {
         const reason = nb.reason || "資料缺失：無北水數據";
-        sigChips.push(`<div class="signal-item sig-missing" title="${escapeHtml(reason)}">北水：${escapeHtml(reason)}</div>`);
+        const short = String(reason).includes("缺少欄位") ? "北水：資料不全" : "北水：無資料";
+        sigChips.push(`<div class="signal-item sig-missing" title="${escapeHtml(reason)}">${short}</div>`);
       }
       if (q.status !== "ok") sigChips.push(`<div class="signal-item sig-missing">${escapeHtml(q.reason || "報價資料缺失")}</div>`);
       if (k.status !== "ok") sigChips.push(`<div class="signal-item sig-missing">${escapeHtml(k.reason || "K線資料缺失")}</div>`);
-      if (sigList.length === 0 && nb.status === "ok" && q.status === "ok" && k.status === "ok") {
+      if (sigList.length === 0 && fundAlerts(stock).length === 0 && q.status === "ok" && k.status === "ok") {
         sigChips.unshift(`<div class="signal-item">暫無異常風險訊號</div>`);
       }
 
@@ -901,9 +934,11 @@
       const nbText = nbOk ? fmtNum(nb.latest.hold_ratio, 2, "%") : "缺失";
       const badges = [`<span class="badge badge-${escapeHtml(level)}">${escapeHtml(RISK_LABELS[level] || "正常")}</span>`];
       if (near.length > 0) badges.push(`<span class="badge badge-near">接近門檻</span>`);
-      const firstSig = (stock.signals || [])[0] || near[0];
+      const fa = fundAlerts(stock).map((a) => ({ label: "基本面：" + a.label, detail: a.detail }));
+      const allSigs = [...visibleSignals(stock), ...near, ...fa];
+      const firstSig = allSigs[0];
       const sigLine = firstSig
-        ? `<div class="crow3 ${level === "high" || level === "error" ? "hi" : ""}">${escapeHtml(firstSig.label)}：${escapeHtml(firstSig.detail)}${(stock.signals || []).length + near.length > 1 ? "（另有更多）" : ""}</div>`
+        ? `<div class="crow3 ${level === "high" || level === "error" ? "hi" : ""}">${escapeHtml(firstSig.label)}：${escapeHtml(firstSig.detail)}${allSigs.length > 1 ? "（另有更多）" : ""}</div>`
         : "";
       return `
         <details class="cwrap level-${escapeHtml(cardLevel)}">
@@ -945,6 +980,8 @@
           <li><strong>臨近業績（注意）</strong>：未來 <code>${escapeHtml(r.upcoming_earnings_days)}</code> 日內有業績公佈日（<code>earnings_date</code>）。</li>
           <li><strong>北水持股明顯下降（注意）</strong>：北水持股比例單日變動 &le; <code>${escapeHtml(r.northbound_1d_drop_pp)}</code> 百分點，或近 10 筆區間變動 &le; <code>${escapeHtml(r.northbound_window_drop_pp)}</code> 百分點。</li>
           <li><strong>接近門檻（提示）</strong>：數值達到門檻的 <code>${escapeHtml(r.near_ratio ?? NEAR_DEFAULT)}</code> 倍但未觸發時，顯示黃色「接近門檻」。</li>
+          <li><strong>基本面警示（來自基本面頁）</strong>：近 12 個月每股派息較前 12 個月減少 20% 或以上，或自由現金流不足以覆蓋已付股息（低於 1 倍，銀行不適用）。</li>
+          <li><strong>北水無資料</strong>：富途沒有提供該股票的北水持股紀錄，只顯示一個灰色提示，不計入「資料缺失」。</li>
           <li><strong>新聞篩選</strong>：只顯示標題含股票代號、公司名稱或常用簡稱的新聞，其餘折疊於「已過濾」。</li>
           <li><strong>資料缺失處理</strong>：任何指令失敗或欄位缺失皆直接標示「資料缺失」及原因，絕不以舊數據或推測值填補。</li>
         </ul>
@@ -981,6 +1018,12 @@
           throw new Error(`HTTP ${res.status}`);
         }
         loadedData = await res.json();
+        try {
+          const fres = await fetch(`./fundamentals.json?t=${Date.now()}`, { cache: "no-store" });
+          window.FUND_DATA = fres.ok ? await fres.json() : null;
+        } catch (e) {
+          window.FUND_DATA = null;
+        }
         renderAll(loadedData);
       } catch (err) {
         document.getElementById("global-alerts").innerHTML =
