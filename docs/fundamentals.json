@@ -1,5 +1,20 @@
 {
-  "updated_at_hkt": "2026-12-21 21:35:35",
+  "updated_at_hkt": "2026-12-21 23:13:39",
+  "run": {
+    "duration_sec": 123,
+    "n_stocks": 11,
+    "n_snapshot_ok": 11,
+    "n_financials_ok": 10,
+    "n_financials_cached": 0,
+    "n_dividends_ok": 10,
+    "n_position_ok": 11,
+    "rate_limit_waits": 0,
+    "errors": [
+      "HK.03415 財報 type1 失敗：Error: quote.financials_statements: [NO_DATA] no data for given input"
+    ],
+    "n_errors": 1,
+    "history_days": 1
+  },
   "stocks": {
     "HK.00006": {
       "status": "ok",
@@ -57,7 +72,7 @@
         "payout_ratio_pct": 96.38,
         "missing": [],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -98,6 +113,22 @@
         "change_pct": 0.0,
         "cut_detected": false,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 61.75,
+        "price_min": 52.0,
+        "price_max": 67.4,
+        "price_percentile": 62.8,
+        "price_range_pos": 63.3,
+        "yield_percentile": 38.0,
+        "yield_now": 4.57,
+        "yield_min": 4.18,
+        "yield_max": 5.89,
+        "yield_days": 250
       },
       "alerts": [
         {
@@ -163,7 +194,7 @@
         "payout_ratio_pct": 117.27,
         "missing": [],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -192,6 +223,22 @@
         "change_pct": 3.88,
         "cut_detected": false,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 11.91,
+        "price_min": 11.45,
+        "price_max": 13.5,
+        "price_percentile": 23.2,
+        "price_range_pos": 22.4,
+        "yield_percentile": 94.0,
+        "yield_now": 6.95,
+        "yield_min": 2.66,
+        "yield_max": 9.45,
+        "yield_days": 250
       },
       "alerts": [
         {
@@ -257,7 +304,7 @@
         "payout_ratio_pct": 89.87,
         "missing": [],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -283,6 +330,22 @@
         "change_pct": 0.0,
         "cut_detected": false,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 6.195,
+        "price_min": 6.16,
+        "price_max": 7.05,
+        "price_percentile": 6.8,
+        "price_range_pos": 3.9,
+        "yield_percentile": 94.0,
+        "yield_now": 5.17,
+        "yield_min": 4.54,
+        "yield_max": 7.55,
+        "yield_days": 250
       },
       "alerts": []
     },
@@ -342,7 +405,7 @@
         "payout_ratio_pct": 116.44,
         "missing": [],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -367,6 +430,22 @@
         "change_pct": -44.38,
         "cut_detected": true,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 6.515,
+        "price_min": 6.235,
+        "price_max": 10.83,
+        "price_percentile": 9.2,
+        "price_range_pos": 6.1,
+        "yield_percentile": 28.8,
+        "yield_now": 9.36,
+        "yield_min": 8.31,
+        "yield_max": 14.25,
+        "yield_days": 250
       },
       "alerts": [
         {
@@ -437,7 +516,7 @@
         "payout_ratio_pct": 67.14,
         "missing": [],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -477,6 +556,22 @@
         "change_pct": 0.0,
         "cut_detected": false,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 4.565,
+        "price_min": 4.535,
+        "price_max": 5.3,
+        "price_percentile": 2.0,
+        "price_range_pos": 3.9,
+        "yield_percentile": 95.6,
+        "yield_now": 7.01,
+        "yield_min": 6.04,
+        "yield_max": 10.67,
+        "yield_days": 250
       },
       "alerts": []
     },
@@ -536,7 +631,7 @@
         "payout_ratio_pct": 70.13,
         "missing": [],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -570,6 +665,22 @@
         "change_pct": -30.0,
         "cut_detected": true,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 5.15,
+        "price_min": 4.535,
+        "price_max": 8.21,
+        "price_percentile": 18.4,
+        "price_range_pos": 16.7,
+        "yield_percentile": 47.6,
+        "yield_now": 6.8,
+        "yield_min": 6.09,
+        "yield_max": 9.65,
+        "yield_days": 250
       },
       "alerts": [
         {
@@ -643,7 +754,7 @@
           "派息比率"
         ],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -677,6 +788,22 @@
         "change_pct": -3.92,
         "cut_detected": false,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 38.8,
+        "price_min": 34.2,
+        "price_max": 41.96,
+        "price_percentile": 63.6,
+        "price_range_pos": 59.3,
+        "yield_percentile": 30.4,
+        "yield_now": 6.55,
+        "yield_min": 6.11,
+        "yield_max": 10.77,
+        "yield_days": 250
       },
       "alerts": []
     },
@@ -738,7 +865,7 @@
           "派息比率"
         ],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -768,6 +895,22 @@
         "change_pct": -4.08,
         "cut_detected": false,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 4.335,
+        "price_min": 4.205,
+        "price_max": 5.44,
+        "price_percentile": 8.8,
+        "price_range_pos": 10.5,
+        "yield_percentile": 92.0,
+        "yield_now": 7.91,
+        "yield_min": 3.68,
+        "yield_max": 8.16,
+        "yield_days": 250
       },
       "alerts": []
     },
@@ -829,7 +972,7 @@
           "不良貸款比率、CET1（資料源無此欄）"
         ],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -870,6 +1013,22 @@
         "change_pct": 14.48,
         "cut_detected": false,
         "latest_may_be_partial": false
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 119.6,
+        "price_min": 116.2,
+        "price_max": 168.2,
+        "price_percentile": 3.6,
+        "price_range_pos": 6.5,
+        "yield_percentile": 98.4,
+        "yield_now": 4.91,
+        "yield_min": 1.72,
+        "yield_max": 5.01,
+        "yield_days": 250
       },
       "alerts": []
     },
@@ -931,7 +1090,7 @@
           "不良貸款比率、CET1（資料源無此欄）"
         ],
         "data_invalid": false,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "ok",
@@ -967,6 +1126,22 @@
         "cut_detected": false,
         "latest_may_be_partial": false
       },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 13.15,
+        "price_min": 10.49,
+        "price_max": 15.29,
+        "price_percentile": 52.4,
+        "price_range_pos": 55.4,
+        "yield_percentile": 75.6,
+        "yield_now": 6.39,
+        "yield_min": 2.32,
+        "yield_max": 6.91,
+        "yield_days": 250
+      },
       "alerts": []
     },
     "HK.03415": {
@@ -990,11 +1165,23 @@
         "status": "missing",
         "reason": "富途沒有此產品的財報資料",
         "no_data": true,
-        "fetched_at": "2026-12-21T21:34:05+08:00"
+        "fetched_at": "2026-12-21T23:11:38+08:00"
       },
       "dividend_trend": {
         "status": "missing",
         "reason": "無派息紀錄"
+      },
+      "position": {
+        "status": "ok",
+        "reason": null,
+        "bars": 250,
+        "from": "2025-12-16",
+        "price_last": 73.56,
+        "price_min": 72.26,
+        "price_max": 82.1,
+        "price_percentile": 2.8,
+        "price_range_pos": 13.2,
+        "yield_percentile": null
       },
       "alerts": []
     }
