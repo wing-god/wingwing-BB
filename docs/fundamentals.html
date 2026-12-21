@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>港股基本面</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--inner:#0f172a;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--red:#f87171;--amber:#fbbf24;--green:#34d399;--blue:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.45}
+.wrap{max-width:600px;margin:0 auto}
+.top{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.top h1{font-size:1.2rem;margin:0}
+.top .sub{font-size:.8rem;color:var(--muted);margin-top:6px}
+.top a{color:var(--blue);font-size:.85rem;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--border);border-left-width:5px;border-left-color:var(--green);border-radius:14px;padding:14px;margin-bottom:12px}
+.card.warn{border-left-color:var(--amber)}
+.card.bad{border-left-color:var(--red)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.nm{font-size:1.05rem;font-weight:700}
+.cd{font-size:.82rem;color:var(--muted);margin-left:6px}
+.per{font-size:.74rem;color:var(--muted)}
+.alert{font-size:.82rem;padding:6px 10px;border-radius:8px;margin-bottom:6px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);color:#fde68a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.box{background:var(--inner);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.lb{font-size:.74rem;color:var(--muted)}
+.vl{font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.vl.na{color:var(--muted);font-weight:400;font-size:.85rem}
+.note{font-size:.8rem;padding:7px 10px;border-radius:8px;background:var(--inner);border:1px solid var(--border);margin-top:6px}
+.miss{font-size:.8rem;color:var(--amber);background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);border-radius:8px;padding:7px 10px;margin-top:6px}
+.foot{font-size:.76rem;color:var(--muted);padding:10px 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>港股基本面</h1>
+    <div class="sub" id="upd">載入中...</div>
+    <div style="margin-top:8px"><a href="./index.html">← 返回每日風險表</a></div>
+  </div>
+  <div id="list"></div>
+  <div class="foot">資料來源：富途 CLI 唯讀資料，全部以固定公式計算。自由現金流 = 經營現金流 − 固定資產及無形資產開支，未必已扣利息及租賃付款，覆蓋倍數可能偏樂觀。各公司財政年度不同，請留意每張卡的期別。「資料缺失」代表資料源沒有提供，不是零。</div>
+</div>
+<script>
+function esc(v){if(v===null||v===undefined)return "";return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function ok(v){return v!==null&&v!==undefined&&!Number.isNaN(Number(v));}
+function cell(label,v,suffix,digits){
+  if(!ok(v))return '<div class="box"><div class="lb">'+label+'</div><div class="vl na">資料缺失</div></div>';
+  return '<div class="box"><div class="lb">'+label+'</div><div class="vl">'+Number(v).toFixed(digits===undefined?2:digits)+(suffix||"")+'</div></div>';
+}
+function render(fund,names){
+  var stocks=(fund&&fund.stocks)||{};
+  var codes=Object.keys(stocks);
+  if(!codes.length){document.getElementById("list").innerHTML='<div class="card"><div class="per">暫無基本面資料。</div></div>';return;}
+  document.getElementById("upd").textContent="更新時間（香港時間）："+(fund.updated_at_hkt||"資料缺失");
+  var out=codes.map(function(code){
+    var s=stocks[code]||{},sn=s.snapshot||{},fi=s.financials||{},dt=s.dividend_trend||{},al=s.alerts||[];
+    var cls=al.length?"warn":"";
+    if(fi.status==="invalid")cls="bad";
+    var per="資料缺失";
+    if(fi.periods){per=Object.keys(fi.periods).map(function(k){var p=fi.periods[k];return "FY"+esc(p.fiscal_year)+" "+esc(p.currency||"");}).filter(function(v,i,a){return a.indexOf(v)===i;}).join(" / ");}
+    var mixed=fi.mixed_period?'<div class="miss">各報表期別或幣種不一致，現金流相關數字僅供參考。</div>':"";
+    var alerts=al.map(function(a){return '<div class="alert"><strong>'+esc(a.label)+'</strong>：'+esc(a.detail)+'</div>';}).join("");
+    var trend="資料缺失";
+    var years=Object.keys(dt.trend||{});
+    if(years.length){trend=years.map(function(y){return esc(y)+"："+Number(dt.trend[y]).toFixed(3);}).join("　");
+      if(ok(dt.change_pct))trend+="（最新 "+(dt.change_pct>0?"+":"")+Number(dt.change_pct).toFixed(1)+"%）";}
+    var missing=(fi.missing&&fi.missing.length)?'<div class="miss">資料源沒有提供：'+esc(fi.missing.join("、"))+'</div>':"";
+    var reason="";
+    if(s.status&&s.status!=="ok")reason='<div class="miss">'+esc(s.reason||"資料缺失")+'</div>';
+    if(fi.status==="invalid")reason+='<div class="miss">'+esc(fi.reason||"財報資料異常")+'</div>';
+    var nm=names[code]||(sn.name)||"";
+    return '<article class="card '+cls+'"><div class="hd"><div><span class="nm">'+esc(nm||code)+'</span><span class="cd">'+esc(code)+'</span></div><div class="per">'+per+'</div></div>'
+      +alerts
+      +'<div class="grid">'
+      +cell("股息率 TTM",sn.dividend_yield_ttm,"%")
+      +cell("PB",sn.pb,"",3)
+      +cell(sn.is_trust?"相對資產淨值":"相對每股淨資產",sn.nav_discount_pct,"%")
+      +cell("派息比率",ok(fi.payout_ratio_pct)?fi.payout_ratio_pct:sn.payout_ratio_pct,"%")
+      +cell("自由現金流覆蓋",fi.fcf_coverage,"x")
+      +cell("總負債／總資產",fi.debt_to_assets_pct,"%")
+      +cell("PE TTM",sn.pe_ttm,"")
+      +cell("現價",sn.last_price,"",3)
+      +'</div>'
+      +'<div class="note">歷年每股派息：'+trend+'</div>'
+      +mixed+missing+reason+'</article>';
+  });
+  document.getElementById("list").innerHTML=out.join("");
+}
+async function init(){
+  var names={};
+  try{
+    var r=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){var d=await r.json();(d.stocks||[]).forEach(function(s){if(s&&s.code)names[s.code]=s.name;});}
+  }catch(e){}
+  try{
+    var f=await fetch("./fundamentals.json?t="+Date.now(),{cache:"no-store"});
+    if(!f.ok)throw new Error("HTTP "+f.status);
+    render(await f.json(),names);
+  }catch(e){
+    document.getElementById("list").innerHTML='<div class="card bad"><div class="per">無法載入基本面資料：'+esc(e.message)+'</div></div>';
+    document.getElementById("upd").textContent="資料缺失";
+  }
+}
+init();
+</script>
+</body>
+</html>
