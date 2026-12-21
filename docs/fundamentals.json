@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-21 20:46:13",
+  "updated_at_hkt": "2026-12-21 20:57:05",
   "stocks": {
     "HK.00006": {
       "status": "ok",
@@ -49,22 +49,56 @@
         ],
         "debt_to_assets_pct": 7.73,
         "operating_cash_flow": 884000000.0,
-        "free_cash_flow": 883000000.0,
+        "free_cash_flow": 5313000000.0,
         "dividends_paid": 6010000000.0,
-        "fcf_coverage": 0.15,
+        "fcf_coverage": 0.88,
         "payout_ratio_pct": 96.38,
         "missing": [],
         "data_invalid": false
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "1999": 1.4875,
+          "2000": 1.515,
+          "2001": 1.63,
+          "2002": 1.71,
+          "2003": 1.71,
+          "2004": 1.77,
+          "2005": 2.32,
+          "2006": 1.85,
+          "2007": 2.01,
+          "2008": 2.11,
+          "2009": 2.11,
+          "2010": 2.11,
+          "2011": 2.32,
+          "2012": 2.45,
+          "2013": 2.55,
+          "2014": 2.68,
+          "2015": 2.7,
+          "2016": 2.72,
+          "2017": 21.3,
+          "2018": 2.8,
+          "2019": 2.8,
+          "2020": 2.81,
+          "2021": 2.82,
+          "2022": 2.82,
+          "2023": 2.82,
+          "2024": 2.82,
+          "2025": 2.82,
+          "2026": 0.78
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": null,
+        "cut_detected": false,
+        "latest_may_be_partial": true
       },
       "alerts": [
         {
           "level": "medium",
           "label": "派息現金覆蓋不足",
-          "detail": "自由現金流／已付股息 0.15x（門檻 1.0x）"
+          "detail": "自由現金流／已付股息 0.88x（門檻 1.0x）"
         }
       ]
     },
@@ -116,7 +150,7 @@
         ],
         "debt_to_assets_pct": 68.31,
         "operating_cash_flow": 11628000000.0,
-        "free_cash_flow": 6094000000.0,
+        "free_cash_flow": 6095000000.0,
         "dividends_paid": 6291000000.0,
         "fcf_coverage": 0.97,
         "payout_ratio_pct": 117.27,
@@ -124,8 +158,30 @@
         "data_invalid": false
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "2011": 0.0336,
+          "2012": 0.4164,
+          "2013": 0.4521,
+          "2014": 0.443,
+          "2015": 0.5406,
+          "2016": 0.6185,
+          "2017": 0.6487,
+          "2018": 0.6829,
+          "2019": 0.7038,
+          "2020": 0.7107,
+          "2021": 0.7277,
+          "2022": 0.7451,
+          "2023": 0.7649,
+          "2024": 0.788,
+          "2025": 0.8177,
+          "2026": 0.348
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": null,
+        "cut_detected": false,
+        "latest_may_be_partial": true
       },
       "alerts": [
         {
@@ -191,8 +247,27 @@
         "data_invalid": false
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "2014": 0.3642,
+          "2015": 0.4004,
+          "2016": 0.4004,
+          "2017": 0.4004,
+          "2018": 0.4004,
+          "2019": 0.3203,
+          "2020": 0.3203,
+          "2021": 0.3203,
+          "2022": 0.3203,
+          "2023": 0.3203,
+          "2024": 0.3203,
+          "2025": 0.3203,
+          "2026": 0.1594
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": null,
+        "cut_detected": false,
+        "latest_may_be_partial": true
       },
       "alerts": []
     },
@@ -245,7 +320,7 @@
         ],
         "debt_to_assets_pct": 41.56,
         "operating_cash_flow": 2526000000.0,
-        "free_cash_flow": 1915000000.0,
+        "free_cash_flow": 1924000000.0,
         "dividends_paid": 2047000000.0,
         "fcf_coverage": 0.94,
         "payout_ratio_pct": 116.44,
@@ -253,8 +328,26 @@
         "data_invalid": false
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "2015": 0.125,
+          "2016": 0.26,
+          "2017": 0.27,
+          "2018": 0.2,
+          "2019": 0.315,
+          "2020": 0.175,
+          "2021": 0.19,
+          "2022": 0.3,
+          "2023": 0.3,
+          "2024": 0.5,
+          "2025": 1.1067,
+          "2026": 0.2
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": null,
+        "cut_detected": false,
+        "latest_may_be_partial": true
       },
       "alerts": [
         {
@@ -320,8 +413,41 @@
         "data_invalid": false
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "1999": 0.34,
+          "2000": 0.05,
+          "2002": 0.27,
+          "2003": 3.97,
+          "2004": 0.52,
+          "2005": 0.2,
+          "2006": 0.12,
+          "2007": 1.4,
+          "2008": 0.2,
+          "2009": 0.25,
+          "2010": 0.97,
+          "2011": 0.88,
+          "2012": 0.97,
+          "2013": 0.4,
+          "2014": 0.4,
+          "2015": 0.6,
+          "2016": 0.6,
+          "2017": 0.51,
+          "2018": 0.41,
+          "2019": 0.355,
+          "2020": 0.295,
+          "2021": 0.3,
+          "2022": 0.3,
+          "2023": 0.32,
+          "2024": 0.32,
+          "2025": 0.32,
+          "2026": 0.175
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": null,
+        "cut_detected": false,
+        "latest_may_be_partial": true
       },
       "alerts": []
     },
@@ -373,22 +499,54 @@
         ],
         "debt_to_assets_pct": 58.93,
         "operating_cash_flow": 7017584000.0,
-        "free_cash_flow": 2541302000.0,
+        "free_cash_flow": 3179193000.0,
         "dividends_paid": 3292274000.0,
-        "fcf_coverage": 0.77,
+        "fcf_coverage": 0.97,
         "payout_ratio_pct": 70.13,
         "missing": [],
         "data_invalid": false
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "2006": 0.01,
+          "2007": 0.012,
+          "2008": 0.012,
+          "2009": 0.014,
+          "2010": 0.017,
+          "2011": 0.022,
+          "2012": 0.0612,
+          "2013": 0.0848,
+          "2014": 0.1206,
+          "2015": 0.1895,
+          "2016": 0.1946,
+          "2017": 0.28,
+          "2018": 0.35,
+          "2019": 0.46,
+          "2020": 0.5,
+          "2021": 0.55,
+          "2022": 0.55,
+          "2023": 0.55,
+          "2024": 0.5,
+          "2025": 0.5,
+          "2026": 0.35
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": -30.0,
+        "cut_detected": true,
+        "latest_may_be_partial": false
       },
       "alerts": [
         {
           "level": "medium",
+          "label": "派息按年減少",
+          "detail": "最新財年派息 -30.0%（門檻 -20.0%）"
+        },
+        {
+          "level": "medium",
           "label": "派息現金覆蓋不足",
-          "detail": "自由現金流／已付股息 0.77x（門檻 1.0x）"
+          "detail": "自由現金流／已付股息 0.97x（門檻 1.0x）"
         }
       ]
     },
@@ -440,7 +598,7 @@
         ],
         "debt_to_assets_pct": 31.88,
         "operating_cash_flow": 8461000000.0,
-        "free_cash_flow": 8422000000.0,
+        "free_cash_flow": 8509000000.0,
         "dividends_paid": null,
         "fcf_coverage": null,
         "payout_ratio_pct": null,
@@ -451,8 +609,35 @@
         "data_invalid": false
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "2006": 0.5462,
+          "2007": 0.7073,
+          "2008": 0.7915,
+          "2009": 0.9148,
+          "2010": 1.0188,
+          "2011": 1.207,
+          "2012": 1.3749,
+          "2013": 1.556,
+          "2014": 1.7515,
+          "2015": 1.9227,
+          "2016": 2.1894,
+          "2017": 2.3816,
+          "2018": 2.589,
+          "2019": 2.8202,
+          "2020": 2.8737,
+          "2021": 3.0793,
+          "2022": 3.0159,
+          "2023": 2.4888,
+          "2024": 2.6746,
+          "2025": 2.6433,
+          "2026": 2.5398
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": -3.92,
+        "cut_detected": false,
+        "latest_may_be_partial": false
       },
       "alerts": []
     },
@@ -506,8 +691,31 @@
         "data_invalid": false
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "2010": 0.2435,
+          "2011": 0.263,
+          "2012": 0.3235,
+          "2013": 0.36,
+          "2014": 0.4168,
+          "2015": 0.4688,
+          "2016": 0.4923,
+          "2017": 0.5078,
+          "2018": 0.5128,
+          "2019": 0.5128,
+          "2020": 0.4716,
+          "2021": 0.4483,
+          "2022": 0.4415,
+          "2023": 0.4038,
+          "2024": 0.3559,
+          "2025": 0.3522,
+          "2026": 0.175
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": null,
+        "cut_detected": false,
+        "latest_may_be_partial": true
       },
       "alerts": []
     },
@@ -533,8 +741,42 @@
         "reason": "財報查詢失敗"
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "1999": 2.6446,
+          "2000": 3.3934,
+          "2001": 3.7461,
+          "2002": 4.1348,
+          "2003": 4.6737,
+          "2004": 5.146,
+          "2005": 5.6718,
+          "2006": 6.3075,
+          "2007": 7.012,
+          "2008": 4.9786,
+          "2009": 2.6367,
+          "2010": 2.7969,
+          "2011": 3.1877,
+          "2012": 3.4895,
+          "2013": 3.7998,
+          "2014": 3.8772,
+          "2015": 3.954,
+          "2016": 3.9581,
+          "2017": 3.9882,
+          "2018": 4.0003,
+          "2019": 3.9776,
+          "2020": 1.1654,
+          "2021": 1.9568,
+          "2022": 2.5107,
+          "2023": 4.773,
+          "2024": 6.7675,
+          "2025": 5.8623,
+          "2026": 2.3505
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": null,
+        "cut_detected": false,
+        "latest_may_be_partial": true
       },
       "alerts": []
     },
@@ -560,8 +802,36 @@
         "reason": "財報查詢失敗"
       },
       "dividend_trend": {
-        "status": "missing",
-        "reason": "無派息紀錄"
+        "status": "ok",
+        "reason": null,
+        "trend": {
+          "2004": 0.61,
+          "2005": 0.61,
+          "2006": 0.7,
+          "2007": 0.4,
+          "2008": 0.18,
+          "2010": 0.27,
+          "2011": 0.28,
+          "2012": 0.31,
+          "2013": 0.33,
+          "2014": 0.36,
+          "2015": 0.38,
+          "2016": 0.38,
+          "2017": 0.42,
+          "2018": 0.48,
+          "2019": 0.48,
+          "2020": 0.3,
+          "2021": 0.34,
+          "2022": 0.39,
+          "2023": 0.6,
+          "2024": 0.66,
+          "2025": 0.8,
+          "2026": 0.35
+        },
+        "latest_fiscal_year": 2026,
+        "change_pct": null,
+        "cut_detected": false,
+        "latest_may_be_partial": true
       },
       "alerts": []
     },
