@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-21 20:57:05",
+  "updated_at_hkt": "2026-12-21 21:01:07",
   "stocks": {
     "HK.00006": {
       "status": "ok",
@@ -671,6 +671,16 @@
             "fiscal_year": 2025,
             "financial_type": 7,
             "currency": "HKD"
+          },
+          "3": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "4": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
           }
         },
         "mixed_period": false,
@@ -678,14 +688,12 @@
           "HKD"
         ],
         "debt_to_assets_pct": 31.58,
-        "operating_cash_flow": null,
-        "free_cash_flow": null,
-        "dividends_paid": null,
-        "fcf_coverage": null,
+        "operating_cash_flow": 1052119000.0,
+        "free_cash_flow": 1052119000.0,
+        "dividends_paid": 730970000.0,
+        "fcf_coverage": 1.44,
         "payout_ratio_pct": null,
         "missing": [
-          "自由現金流",
-          "派息現金覆蓋",
           "派息比率"
         ],
         "data_invalid": false
@@ -721,7 +729,7 @@
     },
     "HK.00005": {
       "status": "ok",
-      "reason": "財報查詢失敗",
+      "reason": null,
       "snapshot": {
         "status": "ok",
         "reason": null,
@@ -737,8 +745,43 @@
         "data_date": "2026-12-21"
       },
       "financials": {
-        "status": "missing",
-        "reason": "財報查詢失敗"
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "USD"
+          },
+          "2": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "USD"
+          },
+          "3": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "USD"
+          },
+          "4": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": true,
+        "currencies": [
+          "HKD",
+          "USD"
+        ],
+        "debt_to_assets_pct": 93.64,
+        "operating_cash_flow": 29766000000.0,
+        "free_cash_flow": 25105000000.0,
+        "dividends_paid": 13482000000.0,
+        "fcf_coverage": 1.86,
+        "payout_ratio_pct": 61.37,
+        "missing": [],
+        "data_invalid": false
       },
       "dividend_trend": {
         "status": "ok",
@@ -782,7 +825,7 @@
     },
     "HK.02356": {
       "status": "ok",
-      "reason": "財報查詢失敗",
+      "reason": null,
       "snapshot": {
         "status": "ok",
         "reason": null,
@@ -798,8 +841,42 @@
         "data_date": "2026-12-21"
       },
       "financials": {
-        "status": "missing",
-        "reason": "財報查詢失敗"
+        "status": "ok",
+        "reason": null,
+        "periods": {
+          "1": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "2": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "3": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          },
+          "4": {
+            "fiscal_year": 2025,
+            "financial_type": 7,
+            "currency": "HKD"
+          }
+        },
+        "mixed_period": false,
+        "currencies": [
+          "HKD"
+        ],
+        "debt_to_assets_pct": 86.22,
+        "operating_cash_flow": 2233673000.0,
+        "free_cash_flow": 2059857000.0,
+        "dividends_paid": 984026000.0,
+        "fcf_coverage": 2.09,
+        "payout_ratio_pct": 45.42,
+        "missing": [],
+        "data_invalid": false
       },
       "dividend_trend": {
         "status": "ok",
