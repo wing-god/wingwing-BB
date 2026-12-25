@@ -1,7 +1,7 @@
 {
-  "updated_at_hkt": "2026-12-25 09:11:14",
+  "updated_at_hkt": "2026-12-25 16:36:09",
   "run": {
-    "duration_sec": 83,
+    "duration_sec": 69,
     "n_stocks": 11,
     "n_snapshot_ok": 11,
     "n_financials_ok": 10,
