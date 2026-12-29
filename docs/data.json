@@ -1,15 +1,11 @@
 {
-  "updated_at_hkt": "2026-12-29 22:46:27 HKT",
+  "updated_at_hkt": "2026-12-29 22:56:59 HKT",
   "updated_date_hkt": "2026-12-29",
-  "auth_status": "expired",
-  "auth_message": "需要重新登入",
+  "auth_status": "ok",
+  "auth_message": null,
   "calendar_status": {
-    "dividend_errors": [
-      "需要重新登入"
-    ],
-    "earnings_errors": [
-      "需要重新登入"
-    ]
+    "dividend_errors": [],
+    "earnings_errors": []
   },
   "rules": {
     "daily_drop_pct": -3.0,
@@ -24,376 +20,1515 @@
   "stocks": [
     {
       "code": "HK.00006",
-      "name": "未知名稱",
-      "risk_level": "error",
-      "signals": [
-        {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
-        }
-      ],
+      "name": "電能實業",
+      "risk_level": "low",
+      "signals": [],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "電能實業",
+        "last_price": 64.75,
+        "prev_close_price": 64.45,
+        "daily_change_pct": 0.47,
+        "high_price": 65.25,
+        "low_price": 64.3,
+        "amplitude": 1.474,
+        "volume": 1428977,
+        "turnover_rate": 0.067,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531674000,
+        "data_time_hkt": "2026-12-29 16:07:54 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "電能實業",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 4.86,
+        "today_kline_volume": 1428977,
+        "avg_20d_volume": 3167217.1,
+        "volume_ratio_20d": 0.45
       },
       "northbound": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
-        "records": []
+        "status": "ok",
+        "reason": null,
+        "latest": {
+          "timestamp": 1798387200,
+          "date_hkt": "2026-12-28",
+          "time_hkt": "2026-12-28 00:00:00 HKT",
+          "hold_ratio": 8.38,
+          "net_buy_vol": -168000,
+          "net_buy_amount": -10858919.21
+        },
+        "hold_ratio_1d_diff": 0.0,
+        "hold_ratio_window_diff": -0.19,
+        "records": [
+          {
+            "timestamp": 1798387200,
+            "date_hkt": "2026-12-28",
+            "time_hkt": "2026-12-28 00:00:00 HKT",
+            "hold_ratio": 8.38,
+            "net_buy_vol": -168000,
+            "net_buy_amount": -10858919.21
+          },
+          {
+            "timestamp": 1798041600,
+            "date_hkt": "2026-12-24",
+            "time_hkt": "2026-12-24 00:00:00 HKT",
+            "hold_ratio": 8.38,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797955200,
+            "date_hkt": "2026-12-23",
+            "time_hkt": "2026-12-23 00:00:00 HKT",
+            "hold_ratio": 8.38,
+            "net_buy_vol": -143500,
+            "net_buy_amount": -9234866.898
+          },
+          {
+            "timestamp": 1797868800,
+            "date_hkt": "2026-12-22",
+            "time_hkt": "2026-12-22 00:00:00 HKT",
+            "hold_ratio": 8.39,
+            "net_buy_vol": -1121000,
+            "net_buy_amount": -70875588.968
+          },
+          {
+            "timestamp": 1797782400,
+            "date_hkt": "2026-12-21",
+            "time_hkt": "2026-12-21 00:00:00 HKT",
+            "hold_ratio": 8.44,
+            "net_buy_vol": -1419345,
+            "net_buy_amount": -87652147.492
+          },
+          {
+            "timestamp": 1797523200,
+            "date_hkt": "2026-12-18",
+            "time_hkt": "2026-12-18 00:00:00 HKT",
+            "hold_ratio": 8.51,
+            "net_buy_vol": -43000,
+            "net_buy_amount": -2665866.449
+          },
+          {
+            "timestamp": 1797436800,
+            "date_hkt": "2026-12-17",
+            "time_hkt": "2026-12-17 00:00:00 HKT",
+            "hold_ratio": 8.51,
+            "net_buy_vol": -288500,
+            "net_buy_amount": -17995174.183
+          },
+          {
+            "timestamp": 1797350400,
+            "date_hkt": "2026-12-16",
+            "time_hkt": "2026-12-16 00:00:00 HKT",
+            "hold_ratio": 8.52,
+            "net_buy_vol": 11000,
+            "net_buy_amount": 705742.419
+          },
+          {
+            "timestamp": 1797264000,
+            "date_hkt": "2026-12-15",
+            "time_hkt": "2026-12-15 00:00:00 HKT",
+            "hold_ratio": 8.52,
+            "net_buy_vol": -1104000,
+            "net_buy_amount": -71648448.15
+          },
+          {
+            "timestamp": 1797177600,
+            "date_hkt": "2026-12-14",
+            "time_hkt": "2026-12-14 00:00:00 HKT",
+            "hold_ratio": 8.57,
+            "net_buy_vol": -133000,
+            "net_buy_amount": -8773241.892
+          }
+        ]
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "大摩：香港公用事业股息能见度高、股息率缺乏吸引力，维持长建、电能、中电“中性”、目标价均上调",
+            "publish_time": 1797993194000,
+            "publish_time_hkt": "2026-12-23 10:33:14 HKT",
+            "source": "格隆汇",
+            "url": "https://news.futunn.com/post/1008092557"
+          },
+          {
+            "title": "Power Assets Holdings Stock Slides 1.3% in Hong Kong",
+            "publish_time": 1797237180000,
+            "publish_time_hkt": "2026-12-14 16:33:00 HKT",
+            "source": "道琼斯",
+            "url": "https://news.futunn.com/post/1007278513"
+          },
+          {
+            "title": "《港股》恒指收市跌101点报22,800点 科指跌2.3% 内房及公用股向好",
+            "publish_time": 1796114322000,
+            "publish_time_hkt": "2026-12-01 16:38:42 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1006081810"
+          },
+          {
+            "title": "Power Assets Holdings Stock Climbs 2.3% in Hong Kong",
+            "publish_time": 1796113980000,
+            "publish_time_hkt": "2026-12-01 16:33:00 HKT",
+            "source": "道琼斯",
+            "url": "https://news.futunn.com/post/1006080713"
+          },
+          {
+            "title": "港股电力股逆市走高，广东月度电价持续走强，电价预期涨幅有望进一步上修",
+            "publish_time": 1796107512000,
+            "publish_time_hkt": "2026-12-01 14:45:12 HKT",
+            "source": "智通财经",
+            "url": "https://news.futunn.com/post/1006064529"
+          }
+        ]
       }
     },
     {
       "code": "HK.06823",
-      "name": "未知名稱",
-      "risk_level": "error",
+      "name": "香港電訊-SS",
+      "risk_level": "missing",
       "signals": [
         {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
+          "code": "DATA_MISSING",
+          "level": "missing",
+          "label": "北水資料缺失",
+          "detail": "資料缺失：無港股通北水紀錄（可能非港股通標的）"
         }
       ],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "香港電訊-SS",
+        "last_price": 12.22,
+        "prev_close_price": 12.2,
+        "daily_change_pct": 0.16,
+        "high_price": 12.3,
+        "low_price": 12.17,
+        "amplitude": 1.066,
+        "volume": 3109438,
+        "turnover_rate": 0.041,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531665000,
+        "data_time_hkt": "2026-12-29 16:07:45 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "香港電訊-SS",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 2.6,
+        "today_kline_volume": 3109438,
+        "avg_20d_volume": 6699303.7,
+        "volume_ratio_20d": 0.46
       },
       "northbound": {
         "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "reason": "資料缺失：無港股通北水紀錄（可能非港股通標的）",
         "records": []
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "避险光环褪色：2026年黄金走势更像股票",
+            "publish_time": 1798504560000,
+            "publish_time_hkt": "2026-12-29 08:36:00 HKT",
+            "source": "华尔街见闻",
+            "url": "https://news.futunn.com/post/1008419799"
+          },
+          {
+            "title": "更多央行或加入购金行列，但每家买得更少，也更看重价格",
+            "publish_time": 1798371600000,
+            "publish_time_hkt": "2026-12-27 19:40:00 HKT",
+            "source": "华尔街见闻",
+            "url": "https://news.futunn.com/post/1008340927"
+          },
+          {
+            "title": "贵金属要起飞？资管大佬：这样的超卖“躺赢点” 本世纪以来仅有过两次",
+            "publish_time": 1798181122000,
+            "publish_time_hkt": "2026-12-25 14:45:22 HKT",
+            "source": "财联社",
+            "url": "https://news.futunn.com/post/1008288234"
+          },
+          {
+            "title": "黄金明年重返5000美元？华尔街共识：本轮回调只是牛市暂歇",
+            "publish_time": 1798001396000,
+            "publish_time_hkt": "2026-12-23 12:49:56 HKT",
+            "source": "财联社",
+            "url": "https://news.futunn.com/post/1008097231"
+          },
+          {
+            "title": "金价创2013年以来最差年度表现，2027年多空分歧集中在4000美元关口",
+            "publish_time": 1797983400000,
+            "publish_time_hkt": "2026-12-23 07:50:00 HKT",
+            "source": "智通财经",
+            "url": "https://news.futunn.com/post/1008078569"
+          }
+        ]
       }
     },
     {
       "code": "HK.02638",
-      "name": "未知名稱",
-      "risk_level": "error",
+      "name": "港燈-SS",
+      "risk_level": "missing",
       "signals": [
         {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
+          "code": "DATA_MISSING",
+          "level": "missing",
+          "label": "北水資料缺失",
+          "detail": "資料缺失：無港股通北水紀錄（可能非港股通標的）"
         }
       ],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "港燈-SS",
+        "last_price": 6.3,
+        "prev_close_price": 6.24,
+        "daily_change_pct": 0.96,
+        "high_price": 6.3,
+        "low_price": 6.235,
+        "amplitude": 1.042,
+        "volume": 1620910,
+        "turnover_rate": 0.018,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531266000,
+        "data_time_hkt": "2026-12-29 16:01:06 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "港燈-SS",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 1.69,
+        "today_kline_volume": 1620910,
+        "avg_20d_volume": 2050791.45,
+        "volume_ratio_20d": 0.79
       },
       "northbound": {
         "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "reason": "資料缺失：無港股通北水紀錄（可能非港股通標的）",
         "records": []
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "港灯：2027年1月平均净电费为每度电176.2港仙 环比下调2.2%",
+            "publish_time": 1798441534000,
+            "publish_time_hkt": "2026-12-28 15:05:34 HKT",
+            "source": "智通财经",
+            "url": "https://news.futunn.com/post/1008366262"
+          },
+          {
+            "title": "【券商聚焦】中州国际指地缘政治紧张继续影响恒指表现",
+            "publish_time": 1796956658000,
+            "publish_time_hkt": "2026-12-11 10:37:38 HKT",
+            "source": "金吾财讯",
+            "url": "https://news.futunn.com/post/1007107857"
+          },
+          {
+            "title": "港府延长电费补贴计划及电费纾缓计划(2024-25)有效期两年",
+            "publish_time": 1796787794000,
+            "publish_time_hkt": "2026-12-09 11:43:14 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1006861484"
+          },
+          {
+            "title": "港股电力股逆市走高，广东月度电价持续走强，电价预期涨幅有望进一步上修",
+            "publish_time": 1796107512000,
+            "publish_time_hkt": "2026-12-01 14:45:12 HKT",
+            "source": "智通财经",
+            "url": "https://news.futunn.com/post/1006064529"
+          },
+          {
+            "title": "【券商聚焦】宝通证券：恒指跌1.1%，理想汽车亏损收窄胜预期",
+            "publish_time": 1795661530000,
+            "publish_time_hkt": "2026-11-26 10:52:10 HKT",
+            "source": "金吾财讯",
+            "url": "https://news.futunn.com/post/1005690787"
+          }
+        ]
       }
     },
     {
       "code": "HK.00288",
-      "name": "未知名稱",
-      "risk_level": "error",
-      "signals": [
-        {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
-        }
-      ],
+      "name": "萬洲國際",
+      "risk_level": "low",
+      "signals": [],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "萬洲國際",
+        "last_price": 6.99,
+        "prev_close_price": 6.925,
+        "daily_change_pct": 0.94,
+        "high_price": 7.03,
+        "low_price": 6.925,
+        "amplitude": 1.516,
+        "volume": 26709559,
+        "turnover_rate": 0.208,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531678000,
+        "data_time_hkt": "2026-12-29 16:07:58 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "萬洲國際",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 7.29,
+        "today_kline_volume": 26709559,
+        "avg_20d_volume": 43365956.45,
+        "volume_ratio_20d": 0.62
       },
       "northbound": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
-        "records": []
+        "status": "ok",
+        "reason": null,
+        "latest": {
+          "timestamp": 1798387200,
+          "date_hkt": "2026-12-28",
+          "time_hkt": "2026-12-28 00:00:00 HKT",
+          "hold_ratio": 6.32,
+          "net_buy_vol": -48000,
+          "net_buy_amount": -332571.93
+        },
+        "hold_ratio_1d_diff": 0.0,
+        "hold_ratio_window_diff": 0.04,
+        "records": [
+          {
+            "timestamp": 1798387200,
+            "date_hkt": "2026-12-28",
+            "time_hkt": "2026-12-28 00:00:00 HKT",
+            "hold_ratio": 6.32,
+            "net_buy_vol": -48000,
+            "net_buy_amount": -332571.93
+          },
+          {
+            "timestamp": 1798041600,
+            "date_hkt": "2026-12-24",
+            "time_hkt": "2026-12-24 00:00:00 HKT",
+            "hold_ratio": 6.32,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797955200,
+            "date_hkt": "2026-12-23",
+            "time_hkt": "2026-12-23 00:00:00 HKT",
+            "hold_ratio": 6.32,
+            "net_buy_vol": 725000,
+            "net_buy_amount": 4912936.493
+          },
+          {
+            "timestamp": 1797868800,
+            "date_hkt": "2026-12-22",
+            "time_hkt": "2026-12-22 00:00:00 HKT",
+            "hold_ratio": 6.31,
+            "net_buy_vol": -4749000,
+            "net_buy_amount": -31124916.816
+          },
+          {
+            "timestamp": 1797782400,
+            "date_hkt": "2026-12-21",
+            "time_hkt": "2026-12-21 00:00:00 HKT",
+            "hold_ratio": 6.35,
+            "net_buy_vol": -5746500,
+            "net_buy_amount": -37328861.208
+          },
+          {
+            "timestamp": 1797523200,
+            "date_hkt": "2026-12-18",
+            "time_hkt": "2026-12-18 00:00:00 HKT",
+            "hold_ratio": 6.39,
+            "net_buy_vol": 484500,
+            "net_buy_amount": 3134350.363
+          },
+          {
+            "timestamp": 1797436800,
+            "date_hkt": "2026-12-17",
+            "time_hkt": "2026-12-17 00:00:00 HKT",
+            "hold_ratio": 6.39,
+            "net_buy_vol": 3160500,
+            "net_buy_amount": 20226266.267
+          },
+          {
+            "timestamp": 1797350400,
+            "date_hkt": "2026-12-16",
+            "time_hkt": "2026-12-16 00:00:00 HKT",
+            "hold_ratio": 6.36,
+            "net_buy_vol": 5799500,
+            "net_buy_amount": 37880107.249
+          },
+          {
+            "timestamp": 1797264000,
+            "date_hkt": "2026-12-15",
+            "time_hkt": "2026-12-15 00:00:00 HKT",
+            "hold_ratio": 6.32,
+            "net_buy_vol": 5292000,
+            "net_buy_amount": 35154275.916
+          },
+          {
+            "timestamp": 1797177600,
+            "date_hkt": "2026-12-14",
+            "time_hkt": "2026-12-14 00:00:00 HKT",
+            "hold_ratio": 6.28,
+            "net_buy_vol": 244500,
+            "net_buy_amount": 1654703.497
+          }
+        ]
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "港股异动 | 猪肉概念股跌幅居前 本轮猪周期全行业亏损幅度较深 持续时间超预期",
+            "publish_time": 1798424427000,
+            "publish_time_hkt": "2026-12-28 10:20:27 HKT",
+            "source": "智通财经",
+            "url": "https://news.futunn.com/post/1008356094"
+          },
+          {
+            "title": "WH Group Stock Advances 2.1% in Hong Kong",
+            "publish_time": 1798014660000,
+            "publish_time_hkt": "2026-12-23 16:31:00 HKT",
+            "source": "道琼斯",
+            "url": "https://news.futunn.com/post/1008124472"
+          },
+          {
+            "title": "猪价何时回暖？",
+            "publish_time": 1797994980000,
+            "publish_time_hkt": "2026-12-23 11:03:00 HKT",
+            "source": "华尔街见闻",
+            "url": "https://news.futunn.com/post/1008096584"
+          },
+          {
+            "title": "WH Group Stock Slides 1.8% in Hong Kong",
+            "publish_time": 1797496320000,
+            "publish_time_hkt": "2026-12-17 16:32:00 HKT",
+            "source": "道琼斯",
+            "url": "https://news.futunn.com/post/1007642310"
+          },
+          {
+            "title": "港股异动丨猪肉概念股下挫，中粮家佳康大跌超18%，猪价旺季不旺+退通风险临近",
+            "publish_time": 1797494253000,
+            "publish_time_hkt": "2026-12-17 15:57:33 HKT",
+            "source": "格隆汇",
+            "url": "https://news.futunn.com/post/1007636923"
+          }
+        ]
       }
     },
     {
       "code": "HK.00315",
-      "name": "未知名稱",
-      "risk_level": "error",
+      "name": "數碼通電訊",
+      "risk_level": "missing",
       "signals": [
         {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
+          "code": "DATA_MISSING",
+          "level": "missing",
+          "label": "K線資料缺失",
+          "detail": "資料缺失：成交量欄位缺失"
+        },
+        {
+          "code": "DATA_MISSING",
+          "level": "missing",
+          "label": "北水資料缺失",
+          "detail": "資料缺失：缺少欄位 net_buy_vol"
         }
       ],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "數碼通電訊",
+        "last_price": 4.58,
+        "prev_close_price": 4.565,
+        "daily_change_pct": 0.33,
+        "high_price": 4.61,
+        "low_price": 4.56,
+        "amplitude": 1.095,
+        "volume": 473500,
+        "turnover_rate": 0.043,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531582000,
+        "data_time_hkt": "2026-12-29 16:06:22 HKT"
       },
       "kline": {
         "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "reason": "資料缺失：成交量欄位缺失",
+        "name": "數碼通電訊",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 0.33,
+        "today_kline_volume": 473500,
+        "avg_20d_volume": null,
+        "volume_ratio_20d": null
       },
       "northbound": {
         "status": "missing",
-        "reason": "資料缺失：需要重新登入",
-        "records": []
+        "reason": "資料缺失：缺少欄位 net_buy_vol",
+        "latest": {
+          "timestamp": 1798387200,
+          "date_hkt": "2026-12-28",
+          "time_hkt": "2026-12-28 00:00:00 HKT",
+          "hold_ratio": 0.06,
+          "net_buy_vol": null,
+          "net_buy_amount": 0.0
+        },
+        "hold_ratio_1d_diff": 0.0,
+        "hold_ratio_window_diff": 0.0,
+        "records": [
+          {
+            "timestamp": 1798387200,
+            "date_hkt": "2026-12-28",
+            "time_hkt": "2026-12-28 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1798041600,
+            "date_hkt": "2026-12-24",
+            "time_hkt": "2026-12-24 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797955200,
+            "date_hkt": "2026-12-23",
+            "time_hkt": "2026-12-23 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797868800,
+            "date_hkt": "2026-12-22",
+            "time_hkt": "2026-12-22 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797782400,
+            "date_hkt": "2026-12-21",
+            "time_hkt": "2026-12-21 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797523200,
+            "date_hkt": "2026-12-18",
+            "time_hkt": "2026-12-18 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797436800,
+            "date_hkt": "2026-12-17",
+            "time_hkt": "2026-12-17 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797350400,
+            "date_hkt": "2026-12-16",
+            "time_hkt": "2026-12-16 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797264000,
+            "date_hkt": "2026-12-15",
+            "time_hkt": "2026-12-15 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797177600,
+            "date_hkt": "2026-12-14",
+            "time_hkt": "2026-12-14 00:00:00 HKT",
+            "hold_ratio": 0.06,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          }
+        ]
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "数码通(00315.HK)完成24个主要车站扩容 于港铁青衣站启用「5G黄金频谱」",
+            "publish_time": 1797836420000,
+            "publish_time_hkt": "2026-12-21 15:00:20 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007906043"
+          },
+          {
+            "title": "消委会：每年接逾2,000宗电讯服务投诉 七旬翁冀转「平plan」却被续50个月「先平后贵」新约",
+            "publish_time": 1797484193000,
+            "publish_time_hkt": "2026-12-17 13:09:53 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007622459"
+          },
+          {
+            "title": "数码通电讯(00315.HK)：郭基泓及黄安宁获委任为非执行董事",
+            "publish_time": 1796984681000,
+            "publish_time_hkt": "2026-12-11 18:24:41 HKT",
+            "source": "格隆汇",
+            "url": "https://news.futunn.com/post/1007154004"
+          },
+          {
+            "title": "SmarTone就网络服务不稳定事件向客户致歉 为所有数码通及自由鸟月费计划客户提供额外10GB本地数据",
+            "publish_time": 1795749280000,
+            "publish_time_hkt": "2026-11-27 11:14:40 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1005801831"
+          },
+          {
+            "title": "数码通(00315.HK)：网络服务陆续恢复正常",
+            "publish_time": 1795679946000,
+            "publish_time_hkt": "2026-11-26 15:59:06 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1005721053"
+          }
+        ]
       }
     },
     {
       "code": "HK.00384",
-      "name": "未知名稱",
-      "risk_level": "error",
+      "name": "中國燃氣",
+      "risk_level": "medium",
       "signals": [
         {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
+          "code": "UPCOMING_DIVIDEND",
+          "level": "medium",
+          "label": "臨近除淨",
+          "detail": "6 日後除淨（2027-01-04）0.15 HKD Dividend Per Share"
         }
       ],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "中國燃氣",
+        "last_price": 5.43,
+        "prev_close_price": 5.385,
+        "daily_change_pct": 0.84,
+        "high_price": 5.485,
+        "low_price": 5.315,
+        "amplitude": 3.157,
+        "volume": 10279296,
+        "turnover_rate": 0.189,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531679000,
+        "data_time_hkt": "2026-12-29 16:07:59 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "中國燃氣",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 5.44,
+        "today_kline_volume": 10279296,
+        "avg_20d_volume": 31270084.05,
+        "volume_ratio_20d": 0.33
       },
       "northbound": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
-        "records": []
+        "status": "ok",
+        "reason": null,
+        "latest": {
+          "timestamp": 1798387200,
+          "date_hkt": "2026-12-28",
+          "time_hkt": "2026-12-28 00:00:00 HKT",
+          "hold_ratio": 16.19,
+          "net_buy_vol": 2224800,
+          "net_buy_amount": 11982325.776
+        },
+        "hold_ratio_1d_diff": 0.04,
+        "hold_ratio_window_diff": 0.94,
+        "records": [
+          {
+            "timestamp": 1798387200,
+            "date_hkt": "2026-12-28",
+            "time_hkt": "2026-12-28 00:00:00 HKT",
+            "hold_ratio": 16.19,
+            "net_buy_vol": 2224800,
+            "net_buy_amount": 11982325.776
+          },
+          {
+            "timestamp": 1798041600,
+            "date_hkt": "2026-12-24",
+            "time_hkt": "2026-12-24 00:00:00 HKT",
+            "hold_ratio": 16.15,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797955200,
+            "date_hkt": "2026-12-23",
+            "time_hkt": "2026-12-23 00:00:00 HKT",
+            "hold_ratio": 16.15,
+            "net_buy_vol": 175600,
+            "net_buy_amount": 937542.92
+          },
+          {
+            "timestamp": 1797868800,
+            "date_hkt": "2026-12-22",
+            "time_hkt": "2026-12-22 00:00:00 HKT",
+            "hold_ratio": 16.14,
+            "net_buy_vol": 874400,
+            "net_buy_amount": 4588638.1
+          },
+          {
+            "timestamp": 1797782400,
+            "date_hkt": "2026-12-21",
+            "time_hkt": "2026-12-21 00:00:00 HKT",
+            "hold_ratio": 16.13,
+            "net_buy_vol": -1890000,
+            "net_buy_amount": -9744149.765
+          },
+          {
+            "timestamp": 1797523200,
+            "date_hkt": "2026-12-18",
+            "time_hkt": "2026-12-18 00:00:00 HKT",
+            "hold_ratio": 16.16,
+            "net_buy_vol": 4089600,
+            "net_buy_amount": 21088077.654
+          },
+          {
+            "timestamp": 1797436800,
+            "date_hkt": "2026-12-17",
+            "time_hkt": "2026-12-17 00:00:00 HKT",
+            "hold_ratio": 16.09,
+            "net_buy_vol": 6430000,
+            "net_buy_amount": 33248486.468
+          },
+          {
+            "timestamp": 1797350400,
+            "date_hkt": "2026-12-16",
+            "time_hkt": "2026-12-16 00:00:00 HKT",
+            "hold_ratio": 15.96,
+            "net_buy_vol": 10908200,
+            "net_buy_amount": 55823215.007
+          },
+          {
+            "timestamp": 1797264000,
+            "date_hkt": "2026-12-15",
+            "time_hkt": "2026-12-15 00:00:00 HKT",
+            "hold_ratio": 15.77,
+            "net_buy_vol": 28075512,
+            "net_buy_amount": 145230591.111
+          },
+          {
+            "timestamp": 1797177600,
+            "date_hkt": "2026-12-14",
+            "time_hkt": "2026-12-14 00:00:00 HKT",
+            "hold_ratio": 15.25,
+            "net_buy_vol": 15616400,
+            "net_buy_amount": 80681579.627
+          }
+        ]
       },
-      "dividends": [],
+      "dividends": [
+        {
+          "ex_date": "2027-01-04",
+          "dividend_payable_date": "2027-02-03",
+          "statement": "0.15 HKD Dividend Per Share"
+        }
+      ],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "【券商聚焦】华泰证券：维持公用事业增持评级 推荐新奥能源等",
+            "publish_time": 1798010285000,
+            "publish_time_hkt": "2026-12-23 15:18:05 HKT",
+            "source": "金吾财讯",
+            "url": "https://news.futunn.com/post/1008114960"
+          },
+          {
+            "title": "中国燃气：2026/27 中期报告",
+            "publish_time": 1797841808000,
+            "publish_time_hkt": "2026-12-21 16:30:08 HKT",
+            "source": "香港交易所",
+            "url": "https://news.futunn.com/notice/1007914514"
+          },
+          {
+            "title": "中国燃气(00384)附属拟出资约4.20亿元参与成立信托",
+            "publish_time": 1797605165000,
+            "publish_time_hkt": "2026-12-18 22:46:05 HKT",
+            "source": "智通财经",
+            "url": "https://news.futunn.com/post/1007808292"
+          },
+          {
+            "title": "【券商聚焦】东吴证券：公用事业价改利好环保行业 维持增持评级",
+            "publish_time": 1797577298000,
+            "publish_time_hkt": "2026-12-18 15:01:38 HKT",
+            "source": "金吾财讯",
+            "url": "https://news.futunn.com/post/1007756404"
+          },
+          {
+            "title": "【券商聚焦】申万宏源看好公用事业 售电新规促批零价差稳定",
+            "publish_time": 1797401769000,
+            "publish_time_hkt": "2026-12-16 14:16:09 HKT",
+            "source": "金吾财讯",
+            "url": "https://news.futunn.com/post/1007502091"
+          }
+        ]
       }
     },
     {
       "code": "HK.00823",
-      "name": "未知名稱",
-      "risk_level": "error",
+      "name": "領展房產基金",
+      "risk_level": "missing",
       "signals": [
         {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
+          "code": "DATA_MISSING",
+          "level": "missing",
+          "label": "北水資料缺失",
+          "detail": "資料缺失：stock-connect-hold-ratio 缺少 data 欄位：HK.00823"
         }
       ],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "領展房產基金",
+        "last_price": 39.78,
+        "prev_close_price": 39.6,
+        "daily_change_pct": 0.45,
+        "high_price": 39.98,
+        "low_price": 39.28,
+        "amplitude": 1.768,
+        "volume": 4966333,
+        "turnover_rate": 0.192,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531679000,
+        "data_time_hkt": "2026-12-29 16:07:59 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "領展房產基金",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 2.53,
+        "today_kline_volume": 4966333,
+        "avg_20d_volume": 9435434.3,
+        "volume_ratio_20d": 0.53
       },
       "northbound": {
         "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "reason": "資料缺失：stock-connect-hold-ratio 缺少 data 欄位：HK.00823",
         "records": []
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "领展(00823.HK)周一回购30万股 涉1,189万元",
+            "publish_time": 1798452246000,
+            "publish_time_hkt": "2026-12-28 18:04:06 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1008383229"
+          },
+          {
+            "title": "领展(00823.HK)昨回购55万基金单位 涉资约2,131万元",
+            "publish_time": 1797898591000,
+            "publish_time_hkt": "2026-12-22 08:16:31 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007969206"
+          },
+          {
+            "title": "领展(00823.HK)周四回购60万基金单位 涉2,323万元",
+            "publish_time": 1797501693000,
+            "publish_time_hkt": "2026-12-17 18:01:33 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007654736"
+          },
+          {
+            "title": "领展(00823.HK)回购50万股 涉资约1,947万元",
+            "publish_time": 1797414324000,
+            "publish_time_hkt": "2026-12-16 17:45:24 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007528937"
+          },
+          {
+            "title": "领展(00823.HK)斥约1,961万元回购50万股",
+            "publish_time": 1797329878000,
+            "publish_time_hkt": "2026-12-15 18:17:58 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007400903"
+          }
+        ]
       }
     },
     {
       "code": "HK.00778",
-      "name": "未知名稱",
-      "risk_level": "error",
+      "name": "置富產業信託",
+      "risk_level": "missing",
       "signals": [
         {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
+          "code": "DATA_MISSING",
+          "level": "missing",
+          "label": "北水資料缺失",
+          "detail": "資料缺失：stock-connect-hold-ratio 缺少 data 欄位：HK.00778"
         }
       ],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "置富產業信託",
+        "last_price": 4.47,
+        "prev_close_price": 4.43,
+        "daily_change_pct": 0.9,
+        "high_price": 4.48,
+        "low_price": 4.415,
+        "amplitude": 1.467,
+        "volume": 1228781,
+        "turnover_rate": 0.059,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531675000,
+        "data_time_hkt": "2026-12-29 16:07:55 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "置富產業信託",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 3.11,
+        "today_kline_volume": 1228781,
+        "avg_20d_volume": 1514698.15,
+        "volume_ratio_20d": 0.81
       },
       "northbound": {
         "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "reason": "資料缺失：stock-connect-hold-ratio 缺少 data 欄位：HK.00778",
         "records": []
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "置富产业信托(00778.HK)签订12亿元可持续发展表现挂钩贷款",
+            "publish_time": 1798424190000,
+            "publish_time_hkt": "2026-12-28 10:16:30 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1008355633"
+          },
+          {
+            "title": "《港楼》仲量联行料明年甲厦租金升最多一成 估优质商场租金跌最多5%",
+            "publish_time": 1796802980000,
+            "publish_time_hkt": "2026-12-09 15:56:20 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1006882193"
+          },
+          {
+            "title": "《大行》大摩：本港10月零售销售逊预期 明年非必要消费风险升 偏好领展(00823.HK)",
+            "publish_time": 1796181406000,
+            "publish_time_hkt": "2026-12-02 11:16:46 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1006189606"
+          },
+          {
+            "title": "《大行》花旗对本港地产股投资评级及目标价(表)",
+            "publish_time": 1795663696000,
+            "publish_time_hkt": "2026-11-26 11:28:16 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1005694208"
+          },
+          {
+            "title": "《大行》花旗：港楼市由复苏转向重新定价阶段 料明年楼价再升6% 偏好发展商多于收租股",
+            "publish_time": 1794364868000,
+            "publish_time_hkt": "2026-11-11 10:41:08 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1004109183"
+          }
+        ]
       }
     },
     {
       "code": "HK.00005",
-      "name": "未知名稱",
-      "risk_level": "error",
-      "signals": [
-        {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
-        }
-      ],
+      "name": "滙豐控股",
+      "risk_level": "low",
+      "signals": [],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "滙豐控股",
+        "last_price": 123.9,
+        "prev_close_price": 123.0,
+        "daily_change_pct": 0.73,
+        "high_price": 124.6,
+        "low_price": 123.3,
+        "amplitude": 1.057,
+        "volume": 8990541,
+        "turnover_rate": 0.053,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531500000,
+        "data_time_hkt": "2026-12-29 16:05:00 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "滙豐控股",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 3.6,
+        "today_kline_volume": 8990541,
+        "avg_20d_volume": 12407195.85,
+        "volume_ratio_20d": 0.72
       },
       "northbound": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
-        "records": []
+        "status": "ok",
+        "reason": null,
+        "latest": {
+          "timestamp": 1798387200,
+          "date_hkt": "2026-12-28",
+          "time_hkt": "2026-12-28 00:00:00 HKT",
+          "hold_ratio": 8.95,
+          "net_buy_vol": 3751200,
+          "net_buy_amount": 464528663.877
+        },
+        "hold_ratio_1d_diff": 0.03,
+        "hold_ratio_window_diff": 0.0,
+        "records": [
+          {
+            "timestamp": 1798387200,
+            "date_hkt": "2026-12-28",
+            "time_hkt": "2026-12-28 00:00:00 HKT",
+            "hold_ratio": 8.95,
+            "net_buy_vol": 3751200,
+            "net_buy_amount": 464528663.877
+          },
+          {
+            "timestamp": 1798041600,
+            "date_hkt": "2026-12-24",
+            "time_hkt": "2026-12-24 00:00:00 HKT",
+            "hold_ratio": 8.92,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797955200,
+            "date_hkt": "2026-12-23",
+            "time_hkt": "2026-12-23 00:00:00 HKT",
+            "hold_ratio": 8.92,
+            "net_buy_vol": 470000,
+            "net_buy_amount": 58131440.173
+          },
+          {
+            "timestamp": 1797868800,
+            "date_hkt": "2026-12-22",
+            "time_hkt": "2026-12-22 00:00:00 HKT",
+            "hold_ratio": 8.93,
+            "net_buy_vol": -559600,
+            "net_buy_amount": -67559420.555
+          },
+          {
+            "timestamp": 1797782400,
+            "date_hkt": "2026-12-21",
+            "time_hkt": "2026-12-21 00:00:00 HKT",
+            "hold_ratio": 8.93,
+            "net_buy_vol": -547789,
+            "net_buy_amount": -65692158.984
+          },
+          {
+            "timestamp": 1797523200,
+            "date_hkt": "2026-12-18",
+            "time_hkt": "2026-12-18 00:00:00 HKT",
+            "hold_ratio": 8.93,
+            "net_buy_vol": -262405,
+            "net_buy_amount": -31209605.257
+          },
+          {
+            "timestamp": 1797436800,
+            "date_hkt": "2026-12-17",
+            "time_hkt": "2026-12-17 00:00:00 HKT",
+            "hold_ratio": 8.93,
+            "net_buy_vol": -578301,
+            "net_buy_amount": -67511555.406
+          },
+          {
+            "timestamp": 1797350400,
+            "date_hkt": "2026-12-16",
+            "time_hkt": "2026-12-16 00:00:00 HKT",
+            "hold_ratio": 8.93,
+            "net_buy_vol": -1868926,
+            "net_buy_amount": -222700794.76
+          },
+          {
+            "timestamp": 1797264000,
+            "date_hkt": "2026-12-15",
+            "time_hkt": "2026-12-15 00:00:00 HKT",
+            "hold_ratio": 8.94,
+            "net_buy_vol": -1791559,
+            "net_buy_amount": -217994532.839
+          },
+          {
+            "timestamp": 1797177600,
+            "date_hkt": "2026-12-14",
+            "time_hkt": "2026-12-14 00:00:00 HKT",
+            "hold_ratio": 8.95,
+            "net_buy_vol": -1455667,
+            "net_buy_amount": -179003389.758
+          }
+        ]
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "汇丰控股（00005.HK）回购20万股 涉资2474.00万港元",
+            "publish_time": 1798538644000,
+            "publish_time_hkt": "2026-12-29 18:04:04 HKT",
+            "source": "金吾财讯",
+            "url": "https://news.futunn.com/post/1008468254"
+          },
+          {
+            "title": "欧洲股市剑指历史新高!“AI算力+现金流防御”成全球股市“版本答案”?",
+            "publish_time": 1798540703000,
+            "publish_time_hkt": "2026-12-29 18:38:23 HKT",
+            "source": "智通财经",
+            "url": "https://news.futunn.com/post/1008471254"
+          },
+          {
+            "title": "汇丰控股(00005.HK)12月28日耗资2474万港元回购20万股",
+            "publish_time": 1798537674000,
+            "publish_time_hkt": "2026-12-29 17:47:54 HKT",
+            "source": "格隆汇",
+            "url": "https://news.futunn.com/post/1008466440"
+          },
+          {
+            "title": "12月28日回购集合 | 瀚天天成、时代电气等纷纷回购，其中瀚天天成耗资9,940万港元",
+            "publish_time": 1798517400000,
+            "publish_time_hkt": "2026-12-29 12:10:00 HKT",
+            "source": "富途资讯",
+            "url": "https://news.futunn.com/post/1008439062"
+          }
+        ]
       }
     },
     {
       "code": "HK.02356",
-      "name": "未知名稱",
-      "risk_level": "error",
-      "signals": [
-        {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
-        }
-      ],
+      "name": "大新銀行集團",
+      "risk_level": "low",
+      "signals": [],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "大新銀行集團",
+        "last_price": 13.7,
+        "prev_close_price": 13.47,
+        "daily_change_pct": 1.71,
+        "high_price": 13.75,
+        "low_price": 13.47,
+        "amplitude": 2.079,
+        "volume": 526400,
+        "turnover_rate": 0.037,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798531674000,
+        "data_time_hkt": "2026-12-29 16:07:54 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "大新銀行集團",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 4.18,
+        "today_kline_volume": 526400,
+        "avg_20d_volume": 988772.05,
+        "volume_ratio_20d": 0.53
       },
       "northbound": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
-        "records": []
+        "status": "ok",
+        "reason": null,
+        "latest": {
+          "timestamp": 1798387200,
+          "date_hkt": "2026-12-28",
+          "time_hkt": "2026-12-28 00:00:00 HKT",
+          "hold_ratio": 0.39,
+          "net_buy_vol": -13200,
+          "net_buy_amount": -178728.047
+        },
+        "hold_ratio_1d_diff": 0.0,
+        "hold_ratio_window_diff": 0.05,
+        "records": [
+          {
+            "timestamp": 1798387200,
+            "date_hkt": "2026-12-28",
+            "time_hkt": "2026-12-28 00:00:00 HKT",
+            "hold_ratio": 0.39,
+            "net_buy_vol": -13200,
+            "net_buy_amount": -178728.047
+          },
+          {
+            "timestamp": 1798041600,
+            "date_hkt": "2026-12-24",
+            "time_hkt": "2026-12-24 00:00:00 HKT",
+            "hold_ratio": 0.39,
+            "net_buy_vol": null,
+            "net_buy_amount": 0.0
+          },
+          {
+            "timestamp": 1797955200,
+            "date_hkt": "2026-12-23",
+            "time_hkt": "2026-12-23 00:00:00 HKT",
+            "hold_ratio": 0.39,
+            "net_buy_vol": 102400,
+            "net_buy_amount": 1381120.423
+          },
+          {
+            "timestamp": 1797868800,
+            "date_hkt": "2026-12-22",
+            "time_hkt": "2026-12-22 00:00:00 HKT",
+            "hold_ratio": 0.39,
+            "net_buy_vol": 115200,
+            "net_buy_amount": 1522633.508
+          },
+          {
+            "timestamp": 1797782400,
+            "date_hkt": "2026-12-21",
+            "time_hkt": "2026-12-21 00:00:00 HKT",
+            "hold_ratio": 0.38,
+            "net_buy_vol": 26000,
+            "net_buy_amount": 342930.409
+          },
+          {
+            "timestamp": 1797523200,
+            "date_hkt": "2026-12-18",
+            "time_hkt": "2026-12-18 00:00:00 HKT",
+            "hold_ratio": 0.37,
+            "net_buy_vol": 56400,
+            "net_buy_amount": 741626.723
+          },
+          {
+            "timestamp": 1797436800,
+            "date_hkt": "2026-12-17",
+            "time_hkt": "2026-12-17 00:00:00 HKT",
+            "hold_ratio": 0.37,
+            "net_buy_vol": 118000,
+            "net_buy_amount": 1532834.493
+          },
+          {
+            "timestamp": 1797350400,
+            "date_hkt": "2026-12-16",
+            "time_hkt": "2026-12-16 00:00:00 HKT",
+            "hold_ratio": 0.36,
+            "net_buy_vol": 275200,
+            "net_buy_amount": 3621923.372
+          },
+          {
+            "timestamp": 1797264000,
+            "date_hkt": "2026-12-15",
+            "time_hkt": "2026-12-15 00:00:00 HKT",
+            "hold_ratio": 0.34,
+            "net_buy_vol": 35200,
+            "net_buy_amount": 469785.622
+          },
+          {
+            "timestamp": 1797177600,
+            "date_hkt": "2026-12-14",
+            "time_hkt": "2026-12-14 00:00:00 HKT",
+            "hold_ratio": 0.34,
+            "net_buy_vol": -47200,
+            "net_buy_amount": -636479.879
+          }
+        ]
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "据报金管局要求银行确保假日期间人手充足 防范网络威胁",
+            "publish_time": 1798082595000,
+            "publish_time_hkt": "2026-12-24 11:23:15 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1008205823"
+          },
+          {
+            "title": "金管局成立量子金融专家小组 提升香港金融业量子准备度",
+            "publish_time": 1797834128000,
+            "publish_time_hkt": "2026-12-21 14:22:08 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007904634"
+          },
+          {
+            "title": "《港楼》一个月HIBOR升至4.01厘创近20个月新高 经络曹德明：不排除港银明年上半年再次轻微上调P",
+            "publish_time": 1797828014000,
+            "publish_time_hkt": "2026-12-21 12:40:14 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007901429"
+          },
+          {
+            "title": "港股异动丨香港本地银行股反弹，摩根大通称港银风险已大致反映",
+            "publish_time": 1797580354000,
+            "publish_time_hkt": "2026-12-18 15:52:34 HKT",
+            "source": "格隆汇",
+            "url": "https://news.futunn.com/post/1007761724"
+          },
+          {
+            "title": "《大行》摩通：银行AI网络攻击威胁升温 汇控(00005.HK)渣打(02888.HK)盈利下行风险已反映 偏好内银多于港银",
+            "publish_time": 1797562408000,
+            "publish_time_hkt": "2026-12-18 10:53:28 HKT",
+            "source": "AASTOCKS",
+            "url": "https://news.futunn.com/post/1007736399"
+          }
+        ]
       }
     },
     {
       "code": "HK.03415",
-      "name": "未知名稱",
-      "risk_level": "error",
+      "name": "GlobalX 標普500備兌",
+      "risk_level": "missing",
       "signals": [
         {
-          "code": "AUTH_EXPIRED",
-          "level": "high",
-          "label": "需要重新登入",
-          "detail": "Futu CLI 授權已過期，需要重新登入"
+          "code": "DATA_MISSING",
+          "level": "missing",
+          "label": "北水資料缺失",
+          "detail": "資料缺失：無港股通北水紀錄（可能非港股通標的）"
         }
       ],
       "quote": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "GlobalX 標普500備兌",
+        "last_price": 74.12,
+        "prev_close_price": 73.94,
+        "daily_change_pct": 0.24,
+        "high_price": 74.2,
+        "low_price": 73.94,
+        "amplitude": 0.352,
+        "volume": 13375,
+        "turnover_rate": 0.241,
+        "suspension": false,
+        "sec_status": "NORMAL",
+        "data_time": 1798528794000,
+        "data_time_hkt": "2026-12-29 15:19:54 HKT"
       },
       "kline": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入"
+        "status": "ok",
+        "reason": null,
+        "name": "GlobalX 標普500備兌",
+        "bar_count": 25,
+        "latest_date": "20261229",
+        "five_day_change_pct": 0.76,
+        "today_kline_volume": 13375,
+        "avg_20d_volume": 46267.7,
+        "volume_ratio_20d": 0.29
       },
       "northbound": {
         "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "reason": "資料缺失：無港股通北水紀錄（可能非港股通標的）",
         "records": []
       },
       "dividends": [],
       "earnings": [],
       "news": {
-        "status": "missing",
-        "reason": "資料缺失：需要重新登入",
+        "status": "ok",
+        "reason": null,
         "filtered_out_count": 0,
-        "items": []
+        "items": [
+          {
+            "title": "Lucy McBath议员再次增持Alphabet头寸，买入金额高达$50,000",
+            "publish_time": 1798555515000,
+            "publish_time_hkt": "2026-12-29 22:45:15 HKT",
+            "source": "Benzinga",
+            "url": "https://news.futunn.com/post/1008491625"
+          },
+          {
+            "title": "谷歌披露12月24日至25日发生网络入侵事件，涉及托管Gemini模型的独立云测试环境；安全团队已阻止攻击者访问该测试环境",
+            "publish_time": 1798554641000,
+            "publish_time_hkt": "2026-12-29 22:30:41 HKT",
+            "source": "Benzinga",
+            "url": "https://news.futunn.com/post/1008490338"
+          },
+          {
+            "title": "亚马逊与MercadoLibre及eBay的对比",
+            "publish_time": 1798554620000,
+            "publish_time_hkt": "2026-12-29 22:30:20 HKT",
+            "source": "Benzinga",
+            "url": "https://news.futunn.com/post/1008490339"
+          },
+          {
+            "title": "Cloudflare股价周二为何上涨？",
+            "publish_time": 1798553183000,
+            "publish_time_hkt": "2026-12-29 22:06:23 HKT",
+            "source": "Benzinga",
+            "url": "https://news.futunn.com/post/1008488707"
+          },
+          {
+            "title": "富国银行2027年最看好的两大板块并非科技股——但两者均受益于人工智能",
+            "publish_time": 1798550968000,
+            "publish_time_hkt": "2026-12-29 21:29:28 HKT",
+            "source": "Benzinga",
+            "url": "https://news.futunn.com/post/1008485464"
+          }
+        ]
       }
     }
   ]
