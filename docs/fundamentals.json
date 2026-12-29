@@ -1,7 +1,7 @@
 {
-  "updated_at_hkt": "2026-12-29 22:37:31",
+  "updated_at_hkt": "2026-12-29 22:46:23",
   "run": {
-    "duration_sec": 8,
+    "duration_sec": 9,
     "n_stocks": 11,
     "n_snapshot_ok": 0,
     "n_financials_ok": 0,
@@ -10,18 +10,18 @@
     "n_position_ok": 0,
     "rate_limit_waits": 0,
     "errors": [
-      "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.00006 財報 type1 失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.00006 財報 type2 失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.00006 財報 type3 失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.00006 財報 type4 失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.00006 派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.00006 歷史 K 線失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.06823 財報 type1 失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.06823 財報 type2 失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.06823 財報 type3 失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.06823 財報 type4 失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
-      "HK.06823 派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+      "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.00006 財報 type1 失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.00006 財報 type2 失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.00006 財報 type3 失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.00006 財報 type4 失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.00006 派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.00006 歷史 K 線失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.06823 財報 type1 失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.06823 財報 type2 失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.06823 財報 type3 失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.06823 財報 type4 失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "HK.06823 派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
     ],
     "n_errors": 67,
     "history_days": 4
@@ -29,243 +29,243 @@
   "stocks": {
     "HK.00006": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.06823": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.02638": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.00288": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.00315": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.00384": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.00823": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.00778": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.00005": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.02356": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     },
     "HK.03415": {
       "status": "missing",
-      "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
+      "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}",
       "snapshot": {
         "status": "missing",
-        "reason": "快照失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "快照失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-29T22:37:22+08:00"
+        "fetched_at": "2026-12-29T22:46:14+08:00"
       },
       "dividend_trend": {
         "status": "missing",
-        "reason": "派息紀錄失敗：Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "派息紀錄失敗：Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "position": {
         "status": "missing",
-        "reason": "Error: authentication required: refresh token: refresh token: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
+        "reason": "Error: authentication required: refresh ***: refresh ***: HTTP 400: {\"error\":\"invalid_grant\",\"error_description\":\"sig is invalid\"}"
       },
       "alerts": []
     }
