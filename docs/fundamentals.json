@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-28 19:37:32",
+  "updated_at_hkt": "2026-12-29 22:37:31",
   "run": {
     "duration_sec": 8,
     "n_stocks": 11,
@@ -37,7 +37,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -59,7 +59,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -81,7 +81,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -103,7 +103,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -125,7 +125,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -147,7 +147,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -169,7 +169,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -191,7 +191,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -213,7 +213,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -235,7 +235,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
@@ -257,7 +257,7 @@
       "financials": {
         "status": "missing",
         "reason": "財報查詢失敗",
-        "fetched_at": "2026-12-28T19:37:24+08:00"
+        "fetched_at": "2026-12-29T22:37:22+08:00"
       },
       "dividend_trend": {
         "status": "missing",
